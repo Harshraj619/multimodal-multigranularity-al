@@ -1,7 +1,6 @@
 \documentclass[10pt,twocolumn,letterpaper]{article}
 
 \usepackage[margin=0.72in,columnsep=0.22in]{geometry}
-\usepackage{times}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{booktabs}
 \usepackage{graphicx}
@@ -15,14 +14,13 @@
 \setlength{\intextsep}{8pt plus 2pt minus 2pt}
 \setlist[itemize]{leftmargin=1.3em,itemsep=2pt,topsep=3pt}
 
-\newcommand{\citeneed}[1]{\textcolor{red!70!black}{\texttt{[CITATION\_NEEDED: #1]}}}
-
 \title{\textbf{Cost-Aware Multi-Granularity Active Learning for\\Multi-Modal Ophthalmic Diagnosis}}
 
 \author{
   Harsh Raj\\
   \textit{Independent Research Project — Reproducible Kaggle T4 Pipeline}\\
-  GitHub: \url{https://github.com/Harshraj619} \quad|\quad Kaggle: \texttt{harshtruth}
+  \url{https://github.com/Harshraj619/multimodal-multigranularity-al}\\
+  Kaggle: \texttt{harshtruth}
 }
 
 \date{December 2026}
@@ -31,14 +29,14 @@
 \maketitle
 
 \begin{abstract}
-Annotation budgets in clinical ophthalmology are sharply asymmetric: obtaining a global patient-level diagnosis ($C_{\text{cheap}}=1$) is far cheaper than annotating dense fine-grained retinal biomarkers or pixel-level optic disc/cup segmentation masks ($C_{\text{exp}}=k$, here $k=5$). Standard active learning (AL) assumes a single uniform annotation cost and therefore fails to decide \emph{which supervision granularity} to purchase. We propose a cost-aware multi-granularity AL framework for dual-branch multi-modal ophthalmic diagnosis that jointly selects both \emph{which} unlabelled cases to query and \emph{at what granularity}. Our dual-branch ResNet-18 architecture pairs modality-specific encoders ($z_1, z_2$) with a fused global diagnostic head (with MC-Dropout), a dense auxiliary head (16 binary OCT biomarkers or a FiLM-conditioned UNet-skip optic disc/cup decoder), and lightweight unimodal auxiliary heads. At each round, we min-max normalize epistemic uncertainty ($U_{\text{global}}$, via BALD) and cross-modal disagreement ($D_{\text{modal}} = \mathrm{JSD}(p(y\mid z_1)\,\|\,p(y\mid z_2))$) across the unlabelled pool, selecting expensive dense queries when $(U_{\text{norm}} + \alpha D_{\text{norm}})/C_{\text{exp}} \ge U_{\text{norm}}/C_{\text{cheap}}$, while regularizing cheap-only batches via cross-modal feature consistency. Across three random seeds ($\{42, 123, 2026\}$) at 50\% extra budget on two ophthalmic benchmarks—OLIVES (\texttt{disease\_classification}, 17{,}469 all-16-biomarker rows under zero-leakage patient grouping; OCT+Clinical dual-branch) and GAMMA (paired 2D Color Fundus + 3D OCT with 8 slices and optic disc/cup masks)—our method achieves consistent gains over single-tier baselines. On OLIVES, $\alpha=3.0$ attains the best AUBC Macro-F1 ($0.8619 \pm 0.0114$) and Final ECE ($0.0477 \pm 0.0076$), while $\alpha=2.0$ achieves the best Mean ECE ($0.0659 \pm 0.0124$), Final Macro-F1 ($0.8804 \pm 0.0058$), Final AUROC ($0.9740 \pm 0.0035$), and AUBC Biomarker Macro-AUROC ($0.6430 \pm 0.0199$). On GAMMA, $\alpha=2.0$ reaches the highest Final Macro-F1 ($0.6002 \pm 0.0906$), $\alpha=3.0$ reaches the highest Final AUROC ($0.8115 \pm 0.0080$), and $\alpha=5.0$ delivers over $3\times$ lower Final ECE ($0.1139 \pm 0.0715$) than \texttt{random\_cheap} ($0.3718 \pm 0.0727$). Our $\alpha$-sensitivity ablation reveals a smooth monotonic budget schedule on OLIVES ($11\% \rightarrow 19\% \rightarrow 33\% \rightarrow 82\%$ expensive) versus a sharp step-threshold transition on GAMMA ($0\% \rightarrow 100\%$ expensive).
+Annotation budgets in clinical ophthalmology are sharply asymmetric: obtaining a global patient-level diagnosis ($C_{\mathrm{cheap}} = 1$) is far cheaper than annotating dense fine-grained retinal biomarkers or pixel-level optic disc/cup segmentation masks ($C_{\mathrm{exp}} = k$; here $k = 5$). Standard active learning (AL) assumes a single uniform annotation cost and therefore fails to decide \emph{which supervision granularity} to purchase. We propose a cost-aware multi-granularity AL framework for dual-branch multi-modal ophthalmic diagnosis that jointly selects both \emph{which} unlabelled cases to query and \emph{at what granularity}. Our dual-branch ResNet-18 architecture pairs modality-specific encoders ($z_1, z_2$) with a fused global diagnostic head (with MC-Dropout), a dense auxiliary head (16 binary OCT biomarkers or a FiLM-conditioned UNet-skip optic disc/cup decoder), and lightweight unimodal auxiliary heads. At each round, we min-max normalize epistemic uncertainty ($U_{\text{global}}$, via BALD) and cross-modal disagreement ($D_{\text{modal}} = \mathrm{JSD}(p(y\mid z_1)\,\|\,p(y\mid z_2))$) across the unlabelled pool, selecting expensive dense queries when $(U_{\text{norm}} + \alpha D_{\text{norm}})/C_{\text{exp}} \ge U_{\text{norm}}/C_{\text{cheap}}$, while regularizing cheap-only batches via cross-modal feature consistency. Across three random seeds ($\{42, 123, 2026\}$) at 50\% extra budget on two ophthalmic benchmarks—OLIVES (\texttt{disease\_classification}, 17{,}469 all-16-biomarker rows under zero-leakage patient grouping; OCT+Clinical dual-branch) and GAMMA (paired 2D Color Fundus + 3D OCT with 8 slices and optic disc/cup masks)—our method achieves consistent gains over single-tier baselines. On OLIVES, $\alpha=3.0$ attains the best AUBC Macro-F1 ($0.8619 \pm 0.0114$) and Final ECE ($0.0477 \pm 0.0076$), while $\alpha=2.0$ achieves the best Mean ECE ($0.0659 \pm 0.0124$), Final Macro-F1 ($0.8804 \pm 0.0058$), Final AUROC ($0.9740 \pm 0.0035$), and AUBC Biomarker Macro-AUROC ($0.6430 \pm 0.0199$). On GAMMA, $\alpha=2.0$ reaches the highest Final Macro-F1 ($0.6002 \pm 0.0906$), $\alpha=3.0$ reaches the highest Final AUROC ($0.8115 \pm 0.0080$), and $\alpha=5.0$ delivers over $3\times$ lower Final ECE ($0.1139 \pm 0.0715$) than \texttt{random\_cheap} ($0.3718 \pm 0.0727$). Our $\alpha$-sensitivity ablation reveals a smooth monotonic budget schedule on OLIVES ($11\% \rightarrow 19\% \rightarrow 33\% \rightarrow 82\%$ expensive) versus a sharp step-threshold transition on GAMMA ($0\% \rightarrow 100\%$ expensive).
 \end{abstract}
 
 % ==============================================================================
 \section{Introduction}
-Deep learning systems for retinal disease diagnosis increasingly integrate complementary clinical modalities—such as optical coherence tomography (OCT), fundus photography, and quantitative clinical measurements—to diagnose diabetic retinopathy (DR), diabetic macular edema (DME), and glaucoma \citeneed{multimodal ophthalmology DL survey}. However, training well-calibrated models requires substantial expert supervision, and annotation cost in clinical practice is fundamentally multi-granular. Assigning a case-level severity grade or binary disease label ($C_{\text{cheap}}=1$) takes seconds, whereas grading 16 binary OCT biomarkers per B-scan or manually delineating optic disc and optic cup (OD/OC) boundaries ($C_{\text{exp}}=k$, e.g., $k \in \{3,5,10\}$) demands substantially more specialist time \citeneed{clinical annotation cost asymmetry in medical imaging}.
+Deep learning systems for retinal disease diagnosis increasingly integrate complementary clinical modalities—such as optical coherence tomography (OCT), fundus photography, and quantitative clinical measurements—to diagnose diabetic retinopathy (DR), diabetic macular edema (DME), and glaucoma~\cite{prabhushankar2022olives,wu2023gamma}. However, training well-calibrated models~\cite{guo2017calibration} requires substantial expert supervision, and annotation cost in clinical practice is fundamentally multi-granular. Assigning a case-level severity grade or binary disease label ($C_{\mathrm{cheap}}=1$) takes seconds, whereas grading 16 binary OCT biomarkers per B-scan~\cite{prabhushankar2022olives} or manually delineating optic disc and optic cup (OD/OC) boundaries~\cite{wu2023gamma,ronneberger2015unet} ($C_{\mathrm{exp}}=k$, e.g., $k \in \{3,5,10\}$) demands substantially more specialist time.
 
-Pool-based active learning (AL) reduces labeling effort by prioritizing informative unlabelled cases, yet conventional single-tier AL selects every queried sample at the same fixed granularity \citeneed{deep active learning medical imaging}. Under a strict annotation budget, spending $C_{\text{exp}}$ units on an unambiguous case wastes resources that could label $k$ informative global cases; conversely, purchasing only cheap labels leaves the model blind to localized pathology when modalities disagree.
+Pool-based active learning (AL) reduces labeling effort by prioritizing informative unlabelled cases~\cite{houlsby2011bald,gal2016mcdropout,sener2018coreset}, yet conventional single-tier AL selects every queried sample at the same fixed granularity. Under a strict annotation budget, spending $C_{\mathrm{exp}}$ units on an unambiguous case wastes resources that could label $k$ informative global cases; conversely, purchasing only cheap labels leaves the model blind to localized pathology when modalities disagree.
 
 \textbf{Core Research Question.} \emph{Under a fixed annotation budget with asymmetric label costs ($C_{\text{cheap}}=1$ vs.\ $C_{\text{exp}}=5$), can a selector that combines fused epistemic uncertainty and cross-modal disagreement dynamically allocate budget between global and dense annotations to improve downstream diagnostic accuracy (Macro-F1, AUROC) and calibration (ECE) over single-tier AL baselines?}
 
@@ -51,11 +49,11 @@ Pool-based active learning (AL) reduces labeling effort by prioritizing informat
 
 % ==============================================================================
 \section{Related Work}
-\textbf{Active Learning in Medical Imaging.} Deep pool-based AL methods commonly rank unlabelled medical scans using Bayesian epistemic uncertainty via Monte Carlo Dropout (MC-Dropout)~\cite{gal2016mcdropout} and BALD~\cite{houlsby2011bald}, entropy, or diversity/core-set criteria~\cite{sener2018coreset}. However, most medical AL benchmarks optimize accuracy under uniform unit query cost rather than jointly choosing annotation granularity \citeneed{medical AL review}.
+\textbf{Active Learning in Medical Imaging.} Deep pool-based AL methods commonly rank unlabelled scans using Bayesian epistemic uncertainty via Monte Carlo Dropout (MC-Dropout)~\cite{gal2016mcdropout} and BALD~\cite{houlsby2011bald}, predictive entropy, or geometric diversity/core-set selection~\cite{sener2018coreset}. However, standard formulations evaluate acquisition under uniform unit query cost rather than jointly choosing annotation granularity.
 
-\textbf{Multi-Modal Ophthalmic Diagnosis.} Public benchmarks such as OLIVES~\cite{prabhushankar2022olives} (longitudinal OCT B-scans, clinical metrics, and 16 retinal biomarkers for DR/DME) and GAMMA~\cite{wu2023gamma} (paired 2D color fundus photographs, 3D OCT volumes, glaucoma grades, and OD/OC masks) have enabled multi-modal fusion models combining visual and clinical cues. Unimodal auxiliary supervision and disagreement estimation have been studied to improve robustness when modalities contribute complementary diagnostic signals \citeneed{cross-modal disagreement / multimodal fusion literature}.
+\textbf{Multi-Modal Ophthalmic Diagnosis.} Public benchmarks such as OLIVES~\cite{prabhushankar2022olives} (longitudinal OCT B-scans, clinical metrics, and 16 retinal biomarkers for DR/DME) and GAMMA~\cite{wu2023gamma} (paired 2D color fundus photographs, 3D OCT volumes, glaucoma grades, and OD/OC masks) enable multi-modal ResNet-based fusion models~\cite{he2016resnet} combining visual and clinical cues. Feature-wise conditioning~\cite{perez2018film} and contrastive representation alignment~\cite{vandenoord2018infonce} provide principled mechanisms to couple heterogeneous modalities during training.
 
-\textbf{Multi-Granularity and Cost-Aware Supervision.} Cost-sensitive and multi-fidelity AL investigates allocating variable-cost annotations (e.g., weak image-level tags vs.\ pixel masks or bounding boxes) to maximize accuracy per unit cost \citeneed{cost-aware multi-granularity AL literature}. Unlike single-modality multi-fidelity selectors, our formulation explicitly uses \emph{inter-modality predictive disagreement} (Jensen-Shannon Divergence~\cite{lin1991jsd} between unimodal heads) to decide when dense structural supervision is worth its $k\times$ cost premium.
+\textbf{Multi-Granularity and Cost-Aware Supervision.} In ophthalmic pipelines where weak global labels and dense structural masks coexist~\cite{prabhushankar2022olives,wu2023gamma}, spending uniform budget per query ignores the stark trade-off between sample coverage and localized supervision. Unlike single-tier uncertainty selectors~\cite{gal2016mcdropout,houlsby2011bald}, our formulation explicitly uses \emph{inter-modality predictive disagreement}—measured via Jensen-Shannon Divergence~\cite{lin1991jsd} between unimodal auxiliary heads—normalized by tier cost to decide when dense supervision justifies its $k\times$ cost premium.
 
 % ==============================================================================
 \section{Methodology}
@@ -65,7 +63,7 @@ Each sample consists of paired modality inputs $(x_1, x_2)$—2D Color Fundus an
 \begin{itemize}
     \item \textbf{Visual Encoders:} Pretrained ResNet-18 backbones~\cite{he2016resnet} extract 512-D features. On GAMMA, the Fundus encoder exposes multi-scale skip features $\{c_1, \dots, c_5\}$ ($[64,64,128,256,512]$ channels) while the OCT encoder processes each B-scan and aggregates the 8 slices via gated attention pooling. On OLIVES, the clinical branch maps standardized $(\text{BCVA},\text{CST})$ through a 2-layer MLP ($2\rightarrow 128 \rightarrow 256$).
     \item \textbf{Fused Global Head:} The concatenated vector $[z_1; z_2]$ passes through a two-layer fusion MLP with LayerNorm, GELU, and Dropout ($p=0.35$) to produce global diagnostic logits $\hat{y}_{\text{global}} \in \mathbb{R}^{C}$ ($C=2$ on OLIVES; $C=3$ on GAMMA).
-    \item \textbf{Dense Auxiliary Head:} On OLIVES, a linear head predicts 16 binary OCT biomarker logits from the fused representation. On GAMMA, a FiLM-conditioned~\cite{perez2018film} U-Net decoder~\cite{ronneberger2015unet} modulates bottleneck features $c_5$ with $z_O$ and fuses skip maps $\{c_4,c_3,c_2,c_1\}$ to predict 3-class pixel logits (background, optic disc ring, optic cup).
+    \item \textbf{Dense Auxiliary Head:} On OLIVES, a linear head predicts 16 binary OCT biomarker logits from the fused representation. On GAMMA, a FiLM-conditioned~\cite{perez2018film} U-Net decoder~\cite{ronneberger2015unet} modulates bottleneck features $c_5$ with the OCT embedding $z_2$ and fuses skip maps $\{c_4,c_3,c_2,c_1\}$ to predict 3-class pixel logits (background, optic disc ring, optic cup).
     \item \textbf{Unimodal Auxiliary Heads:} Lightweight linear heads with dropout ($p=0.35$) map $z_1$ and $z_2$ independently to unimodal class distributions $p(y\mid z_1)$ and $p(y\mid z_2)$.
 \end{itemize}
 
@@ -161,8 +159,8 @@ OLIVES \texttt{oct\_only} & Test & 0.8806 & 0.9273 & 0.0669 & BM: 0.7644 \\
 OLIVES \texttt{oct+clin.} & Val & \textbf{0.7591} & \textbf{0.8747} & \textbf{0.1557} & BM: 0.7677 \\
 OLIVES \texttt{oct+clin.} & Test & \textbf{0.9074} & \textbf{0.9761} & \textbf{0.0322} & BM: 0.7628 \\
 \midrule
-GAMMA \texttt{v3} (UNet) & Val & 0.6683 & 0.8063 & 0.3041 & D/C: 0.8112/0.8306 \\
-GAMMA \texttt{v3} (UNet) & Test & 0.4861 & 0.7700 & 0.3853 & D/C: 0.7935/0.7925 \\
+GAMMA \texttt{v3} (U-Net) & Val & 0.6683 & 0.8063 & 0.3041 & D/C:\,0.8112/0.8306 \\
+GAMMA \texttt{v3} (U-Net) & Test & 0.4861 & 0.7700 & 0.3853 & D/C:\,0.7935/0.7925 \\
 \bottomrule
 \end{tabular}%
 }
@@ -240,7 +238,7 @@ Equation~\eqref{eq:threshold} explains the contrasting behaviors visible in Figu
 
 % ==============================================================================
 \subsection{Code and Reproducibility}
-All source code, split manifests, LaTeX tables, and JSON result artifacts are associated with GitHub profile \url{https://github.com/Harshraj619}. Every training run executes end-to-end on Kaggle \texttt{Nvidia Tesla T4} GPUs with FP16 mixed precision, fixed random seeds $\{42, 123, 2026\}$, and deterministic patient-safe split manifests (\texttt{olives\_disease\_classification\_splits.csv} and \texttt{gamma\_splits.csv}, generated via \texttt{mm-multi-granularity-al-eda}). Exact archived Kaggle kernels:
+All source code, split manifests, LaTeX tables, and JSON result artifacts are hosted at \url{https://github.com/Harshraj619/multimodal-multigranularity-al}. Every training run executes end-to-end on Kaggle \texttt{Nvidia Tesla T4} GPUs with FP16 mixed precision, fixed random seeds $\{42, 123, 2026\}$, and deterministic patient-safe split manifests (\texttt{olives\_disease\_classification\_splits.csv} and \texttt{gamma\_splits.csv}, generated via \texttt{mm-multi-granularity-al-eda}). Exact archived Kaggle kernels:
 \begin{itemize}
     \item GAMMA upper bound (\texttt{v3}): \url{https://www.kaggle.com/code/harshtruth/mm-al-upper-bound-gamma}
     \item OLIVES upper bound: \url{https://www.kaggle.com/code/harshtruth/mm-al-upper-bound-olives}

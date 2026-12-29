@@ -1,6 +1,7 @@
 # Cost-Aware Multi-Granularity Active Learning for Multi-Modal Ophthalmic Diagnosis
 
 [![Paper PDF](https://img.shields.io/badge/Paper-main.pdf-b31b1b)](paper/main.pdf)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-multimodal--multigranularity--al-181717)](https://github.com/Harshraj619/multimodal-multigranularity-al)
 [![Kaggle Hardware](https://img.shields.io/badge/Kaggle-Nvidia%20Tesla%20T4%20FP16-20beff)](https://www.kaggle.com/harshtruth)
 
 A reproducible multi-modal active learning (AL) research project studying fixed-budget annotation under asymmetric clinical labeling costs: **cheap global diagnosis** ($C_{\text{cheap}}=1$) vs. **expensive dense supervision** ($C_{\text{exp}}=5$: 16 binary OCT biomarkers on OLIVES; optic disc/cup segmentation masks on GAMMA).
@@ -48,10 +49,10 @@ At each AL round, we min-max normalize MC-Dropout epistemic uncertainty ($U_{\te
 ```text
 ├── paper/
 │   ├── main.tex                  # Full two-column LaTeX manuscript
-│   ├── main.pdf                  # Compiled PDF (7 pages, Tectonic 0.17.0)
+│   ├── main.pdf                  # Compiled PDF (8 pages, Tectonic 0.17.0)
 │   ├── main.md                   # Readable Markdown version
 │   ├── tables.tex                # Auto-generated LaTeX result tables
-│   ├── references.bib            # Commented BibTeX template checklist
+│   ├── references.bib            # Verified BibTeX references (12 entries)
 │   └── results_and_discussion.md # Standalone results/ablation/limitations draft
 ├── models/backbone.py            # Dual-branch ResNet-18 + FiLM UNet-skip OD/OC decoder
 ├── active_learning/              # acquisition.py, regularizer.py, metrics.py, trainer.py

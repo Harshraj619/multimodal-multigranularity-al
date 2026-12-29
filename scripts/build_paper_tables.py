@@ -13,11 +13,11 @@ OUT_TEX = Path("paper/tables.tex")
 ROW_ORDER = [
     ("random_cheap", r"\texttt{random\_cheap} ($C=1$)"),
     ("random_exp", r"\texttt{random\_exp} ($C=5$)"),
-    ("single_tier_uncertainty", r"\texttt{single\_tier\_unc.} ($C=5$)"),
-    ("cost_aware_jsd (alpha=1.0)", r"\texttt{cost\_aware\_jsd} ($\alpha=1.0$)"),
-    ("cost_aware_jsd (alpha=2.0)", r"\texttt{cost\_aware\_jsd} ($\alpha=2.0$)"),
-    ("cost_aware_jsd (alpha=3.0)", r"\texttt{cost\_aware\_jsd} ($\alpha=3.0$)"),
-    ("cost_aware_jsd (alpha=5.0)", r"\texttt{cost\_aware\_jsd} ($\alpha=5.0$)"),
+    ("single_tier_uncertainty", r"\texttt{ST-Unc.} ($C=5$)"),
+    ("cost_aware_jsd (alpha=1.0)", r"\texttt{CA-JSD} ($\alpha=1.0$)"),
+    ("cost_aware_jsd (alpha=2.0)", r"\texttt{CA-JSD} ($\alpha=2.0$)"),
+    ("cost_aware_jsd (alpha=3.0)", r"\texttt{CA-JSD} ($\alpha=3.0$)"),
+    ("cost_aware_jsd (alpha=5.0)", r"\texttt{CA-JSD} ($\alpha=5.0$)"),
 ]
 
 
@@ -43,7 +43,9 @@ def fmt_cell(agg: Dict, metric_key: str, is_best: bool, digits: int = 4) -> str:
 def fmt_mix(agg: Dict) -> str:
     cm, cs = agg["final_n_cheap_mean"], agg["final_n_cheap_std"]
     em, es = agg["final_n_expensive_mean"], agg["final_n_expensive_std"]
-    return f"{cm:.1f} / {em:.1f}" if (cs == 0.0 and es == 0.0) else f"{cm:.1f}$\\pm${cs:.1f} / {em:.1f}$\\pm${es:.1f}"
+    if cs == 0.0 and es == 0.0:
+        return f"\\mbox{{{cm:.1f}\\,/\\,{em:.1f}}}"
+    return f"\\mbox{{{cm:.1f}$\\pm${cs:.1f}\\,/\\,{em:.1f}$\\pm${es:.1f}}}"
 
 
 def build_table(
@@ -69,7 +71,7 @@ def build_table(
         r"\begin{table*}[t]",
         r"\centering",
         r"\small",
-        r"\setlength{\tabcolsep}{4.5pt}",
+        r"\setlength{\tabcolsep}{5.5pt}",
         f"\\caption{{{caption}}}",
         f"\\label{{{label}}}",
         r"\resizebox{\textwidth}{!}{%",
@@ -101,7 +103,8 @@ def main() -> None:
             r"OLIVES (\texttt{disease\_classification}, 17{,}469 all-16-biomarker rows, "
             r"63/12/12 patient-safe split; OCT+Clinical dual-branch, Near-IR Fundus pending Zenodo) "
             r"3-seed active learning results (mean $\pm$ std, seeds $\{42, 123, 2026\}$) at 50\% extra "
-            r"budget ($C_{\text{cheap}}=1, C_{\text{exp}}=5$). Best mean per column is \textbf{bolded}."
+            r"budget ($C_{\mathrm{cheap}}=1, C_{\mathrm{exp}}=5$). \texttt{ST-Unc.}~=~\texttt{single\_tier\_uncertainty}; "
+            r"\texttt{CA-JSD}~=~\texttt{cost\_aware\_jsd}. Best mean per column is \textbf{bolded}."
         ),
         label="tab:olives_al",
         extra_cols=[
@@ -112,9 +115,10 @@ def main() -> None:
     gamma_tex = build_table(
         summary["gamma"],
         caption=(
-            r"GAMMA (paired 2D Color Fundus + 3D OCT, 8 slices, UNet-skip FiLM Disc/Cup decoder; "
+            r"GAMMA (paired 2D Color Fundus + 3D OCT, 8 slices, U-Net-skip FiLM Disc/Cup decoder; "
             r"70/15/15 stratified split) 3-seed active learning results (mean $\pm$ std, "
-            r"seeds $\{42, 123, 2026\}$) at 50\% extra budget ($C_{\text{cheap}}=1, C_{\text{exp}}=5$). "
+            r"seeds $\{42, 123, 2026\}$) at 50\% extra budget ($C_{\mathrm{cheap}}=1, C_{\mathrm{exp}}=5$). "
+            r"\texttt{ST-Unc.}~=~\texttt{single\_tier\_uncertainty}; \texttt{CA-JSD}~=~\texttt{cost\_aware\_jsd}. "
             r"Best mean per column is \textbf{bolded}."
         ),
         label="tab:gamma_al",
