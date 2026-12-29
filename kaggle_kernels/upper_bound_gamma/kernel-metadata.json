@@ -1,0 +1,16 @@
+{
+  "id": "harshtruth/mm-al-upper-bound-gamma",
+  "title": "MM AL Upper Bound GAMMA",
+  "code_file": "train_upper_bound_gamma.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

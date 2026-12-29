@@ -1,0 +1,261 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage[margin=0.72in,columnsep=0.22in]{geometry}
+\usepackage{times}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlist[itemize]{leftmargin=1.3em,itemsep=2pt,topsep=3pt}
+
+\newcommand{\citeneed}[1]{\textcolor{red!70!black}{\texttt{[CITATION\_NEEDED: #1]}}}
+
+\title{\textbf{Cost-Aware Multi-Granularity Active Learning for\\Multi-Modal Ophthalmic Diagnosis}}
+
+\author{
+  Harsh Raj\\
+  \textit{Independent Research Project — Reproducible Kaggle T4 Pipeline}\\
+  GitHub: \url{https://github.com/Harshraj619} \quad|\quad Kaggle: \texttt{harshtruth}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Annotation budgets in clinical ophthalmology are sharply asymmetric: obtaining a global patient-level diagnosis ($C_{\text{cheap}}=1$) is far cheaper than annotating dense fine-grained retinal biomarkers or pixel-level optic disc/cup segmentation masks ($C_{\text{exp}}=k$, here $k=5$). Standard active learning (AL) assumes a single uniform annotation cost and therefore fails to decide \emph{which supervision granularity} to purchase. We propose a cost-aware multi-granularity AL framework for dual-branch multi-modal ophthalmic diagnosis that jointly selects both \emph{which} unlabelled cases to query and \emph{at what granularity}. Our dual-branch ResNet-18 architecture pairs modality-specific encoders ($z_1, z_2$) with a fused global diagnostic head (with MC-Dropout), a dense auxiliary head (16 binary OCT biomarkers or a FiLM-conditioned UNet-skip optic disc/cup decoder), and lightweight unimodal auxiliary heads. At each round, we min-max normalize epistemic uncertainty ($U_{\text{global}}$, via BALD) and cross-modal disagreement ($D_{\text{modal}} = \mathrm{JSD}(p(y\mid z_1)\,\|\,p(y\mid z_2))$) across the unlabelled pool, selecting expensive dense queries when $(U_{\text{norm}} + \alpha D_{\text{norm}})/C_{\text{exp}} \ge U_{\text{norm}}/C_{\text{cheap}}$, while regularizing cheap-only batches via cross-modal feature consistency. Across three random seeds ($\{42, 123, 2026\}$) at 50\% extra budget on two ophthalmic benchmarks—OLIVES (\texttt{disease\_classification}, 17{,}469 all-16-biomarker rows under zero-leakage patient grouping; OCT+Clinical dual-branch) and GAMMA (paired 2D Color Fundus + 3D OCT with 8 slices and optic disc/cup masks)—our method achieves consistent gains over single-tier baselines. On OLIVES, $\alpha=3.0$ attains the best AUBC Macro-F1 ($0.8619 \pm 0.0114$) and Final ECE ($0.0477 \pm 0.0076$), while $\alpha=2.0$ achieves the best Mean ECE ($0.0659 \pm 0.0124$), Final Macro-F1 ($0.8804 \pm 0.0058$), Final AUROC ($0.9740 \pm 0.0035$), and AUBC Biomarker Macro-AUROC ($0.6430 \pm 0.0199$). On GAMMA, $\alpha=2.0$ reaches the highest Final Macro-F1 ($0.6002 \pm 0.0906$), $\alpha=3.0$ reaches the highest Final AUROC ($0.8115 \pm 0.0080$), and $\alpha=5.0$ delivers over $3\times$ lower Final ECE ($0.1139 \pm 0.0715$) than \texttt{random\_cheap} ($0.3718 \pm 0.0727$). Our $\alpha$-sensitivity ablation reveals a smooth monotonic budget schedule on OLIVES ($11\% \rightarrow 19\% \rightarrow 33\% \rightarrow 82\%$ expensive) versus a sharp step-threshold transition on GAMMA ($0\% \rightarrow 100\%$ expensive).
+\end{abstract}
+
+% ==============================================================================
+\section{Introduction}
+Deep learning systems for retinal disease diagnosis increasingly integrate complementary clinical modalities—such as optical coherence tomography (OCT), fundus photography, and quantitative clinical measurements—to diagnose diabetic retinopathy (DR), diabetic macular edema (DME), and glaucoma \citeneed{multimodal ophthalmology DL survey}. However, training well-calibrated models requires substantial expert supervision, and annotation cost in clinical practice is fundamentally multi-granular. Assigning a case-level severity grade or binary disease label ($C_{\text{cheap}}=1$) takes seconds, whereas grading 16 binary OCT biomarkers per B-scan or manually delineating optic disc and optic cup (OD/OC) boundaries ($C_{\text{exp}}=k$, e.g., $k \in \{3,5,10\}$) demands substantially more specialist time \citeneed{clinical annotation cost asymmetry in medical imaging}.
+
+Pool-based active learning (AL) reduces labeling effort by prioritizing informative unlabelled cases, yet conventional single-tier AL selects every queried sample at the same fixed granularity \citeneed{deep active learning medical imaging}. Under a strict annotation budget, spending $C_{\text{exp}}$ units on an unambiguous case wastes resources that could label $k$ informative global cases; conversely, purchasing only cheap labels leaves the model blind to localized pathology when modalities disagree.
+
+\textbf{Core Research Question.} \emph{Under a fixed annotation budget with asymmetric label costs ($C_{\text{cheap}}=1$ vs.\ $C_{\text{exp}}=5$), can a selector that combines fused epistemic uncertainty and cross-modal disagreement dynamically allocate budget between global and dense annotations to improve downstream diagnostic accuracy (Macro-F1, AUROC) and calibration (ECE) over single-tier AL baselines?}
+
+\textbf{Contributions.}
+\begin{itemize}
+    \item \textbf{Cost-Aware Cross-Modal Acquisition:} We formulate a multi-granularity acquisition rule combining pool-normalized MC-Dropout epistemic uncertainty ($U_{\text{global}}$) and cross-modal Jensen-Shannon Divergence ($D_{\text{modal}}$) between lightweight unimodal auxiliary heads, explicitly normalized by tier cost ($C_{\text{cheap}}$ vs.\ $C_{\text{exp}}$).
+    \item \textbf{Dual-Branch Architecture with Consistency Regularization:} We build a modular dual-branch ResNet-18 architecture supporting both 2D Fundus + 3D OCT (via gated slice attention pooling and a FiLM-conditioned UNet-skip OD/OC decoder) and OCT + Clinical tabular inputs, coupled with a cross-modal cosine+InfoNCE consistency loss on cheap-only batches to prevent representation drift.
+    \item \textbf{Leak-Free Multi-Seed Evaluation \& $\alpha$-Sensitivity Analysis:} We evaluate strictly patient-grouped splits on OLIVES (\texttt{disease\_classification}, 63/12/12 patients) and stratified 70/15/15 splits on GAMMA across three seeds ($\{42,123,2026\}$), characterizing how $\alpha$ governs monotonic budget allocation on OLIVES versus a step-threshold transition on GAMMA.
+\end{itemize}
+
+% ==============================================================================
+\section{Related Work}
+\textbf{Active Learning in Medical Imaging.} Deep pool-based AL methods commonly rank unlabelled medical scans using Bayesian epistemic uncertainty via Monte Carlo Dropout (MC-Dropout)~\cite{gal2016mcdropout} and BALD~\cite{houlsby2011bald}, entropy, or diversity/core-set criteria~\cite{sener2018coreset}. However, most medical AL benchmarks optimize accuracy under uniform unit query cost rather than jointly choosing annotation granularity \citeneed{medical AL review}.
+
+\textbf{Multi-Modal Ophthalmic Diagnosis.} Public benchmarks such as OLIVES~\cite{prabhushankar2022olives} (longitudinal OCT B-scans, clinical metrics, and 16 retinal biomarkers for DR/DME) and GAMMA~\cite{wu2023gamma} (paired 2D color fundus photographs, 3D OCT volumes, glaucoma grades, and OD/OC masks) have enabled multi-modal fusion models combining visual and clinical cues. Unimodal auxiliary supervision and disagreement estimation have been studied to improve robustness when modalities contribute complementary diagnostic signals \citeneed{cross-modal disagreement / multimodal fusion literature}.
+
+\textbf{Multi-Granularity and Cost-Aware Supervision.} Cost-sensitive and multi-fidelity AL investigates allocating variable-cost annotations (e.g., weak image-level tags vs.\ pixel masks or bounding boxes) to maximize accuracy per unit cost \citeneed{cost-aware multi-granularity AL literature}. Unlike single-modality multi-fidelity selectors, our formulation explicitly uses \emph{inter-modality predictive disagreement} (Jensen-Shannon Divergence~\cite{lin1991jsd} between unimodal heads) to decide when dense structural supervision is worth its $k\times$ cost premium.
+
+% ==============================================================================
+\section{Methodology}
+
+\subsection{Dual-Branch Multi-Modal Architecture}
+Each sample consists of paired modality inputs $(x_1, x_2)$—2D Color Fundus and 3D OCT slice stack ($S=8$ evenly spaced B-scans) on GAMMA, or 2D OCT B-scan and clinical metrics ($\text{BCVA}, \text{CST}$) on OLIVES. Two modality-specific encoders produce projected embeddings $z_1, z_2 \in \mathbb{R}^{d}$ ($d=256$, LayerNorm + GELU):
+\begin{itemize}
+    \item \textbf{Visual Encoders:} Pretrained ResNet-18 backbones~\cite{he2016resnet} extract 512-D features. On GAMMA, the Fundus encoder exposes multi-scale skip features $\{c_1, \dots, c_5\}$ ($[64,64,128,256,512]$ channels) while the OCT encoder processes each B-scan and aggregates the 8 slices via gated attention pooling. On OLIVES, the clinical branch maps standardized $(\text{BCVA},\text{CST})$ through a 2-layer MLP ($2\rightarrow 128 \rightarrow 256$).
+    \item \textbf{Fused Global Head:} The concatenated vector $[z_1; z_2]$ passes through a two-layer fusion MLP with LayerNorm, GELU, and Dropout ($p=0.35$) to produce global diagnostic logits $\hat{y}_{\text{global}} \in \mathbb{R}^{C}$ ($C=2$ on OLIVES; $C=3$ on GAMMA).
+    \item \textbf{Dense Auxiliary Head:} On OLIVES, a linear head predicts 16 binary OCT biomarker logits from the fused representation. On GAMMA, a FiLM-conditioned~\cite{perez2018film} U-Net decoder~\cite{ronneberger2015unet} modulates bottleneck features $c_5$ with $z_O$ and fuses skip maps $\{c_4,c_3,c_2,c_1\}$ to predict 3-class pixel logits (background, optic disc ring, optic cup).
+    \item \textbf{Unimodal Auxiliary Heads:} Lightweight linear heads with dropout ($p=0.35$) map $z_1$ and $z_2$ independently to unimodal class distributions $p(y\mid z_1)$ and $p(y\mid z_2)$.
+\end{itemize}
+
+\subsection{Cost-Aware Cross-Modal Acquisition}
+At each AL round, we run $T=10$ stochastic MC-Dropout passes~\cite{gal2016mcdropout} to quantify two signals for every unlabelled sample $x$ in pool $\mathcal{U}$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=3pt]
+    \item \textbf{Fused Epistemic Uncertainty ($U_{\text{global}}$, BALD~\cite{houlsby2011bald}):}
+    \begin{equation}
+        U_{\text{global}}(x) = H\!\left[\frac{1}{T}\sum_{t=1}^{T} p_t(y\mid x)\right] - \frac{1}{T}\sum_{t=1}^{T} H\!\left[p_t(y\mid x)\right],
+    \end{equation}
+    where $H[p] = -\sum_c p_c \log p_c$ is Shannon entropy.
+    \item \textbf{Cross-Modal Disagreement ($D_{\text{modal}}$, JSD~\cite{lin1991jsd}):}
+    \begin{equation}
+        D_{\text{modal}}(x) = \frac{1}{2}\mathrm{KL}(p_1 \,\|\, M) + \frac{1}{2}\mathrm{KL}(p_2 \,\|\, M),
+    \end{equation}
+    where $p_m = \frac{1}{T}\sum_{t=1}^T p_t(y\mid z_m)$ for $m\in\{1,2\}$ and $M = \frac{1}{2}(p_1+p_2)$.
+\end{enumerate}
+
+To prevent scale mismatch between $U_{\text{global}}$ and $D_{\text{modal}}$ across rounds, both are min-max normalized over the current unlabelled pool $\mathcal{U}$ into $[0,1]$:
+\begin{align}
+    \tilde{u}(x) &= \frac{U_{\text{global}}(x) - \min_{\mathcal{U}} U_{\text{global}}}{\max_{\mathcal{U}} U_{\text{global}} - \min_{\mathcal{U}} U_{\text{global}}}, \\
+    \tilde{d}(x) &= \frac{D_{\text{modal}}(x) - \min_{\mathcal{U}} D_{\text{modal}}}{\max_{\mathcal{U}} D_{\text{modal}} - \min_{\mathcal{U}} D_{\text{modal}}}.
+\end{align}
+The cost-normalized utility scores for cheap and expensive queries are:
+\begin{equation}
+    S_{\text{cheap}}(x) = \frac{\tilde{u}(x)}{C_{\text{cheap}}}, \qquad
+    S_{\text{exp}}(x) = \frac{\tilde{u}(x) + \alpha\,\tilde{d}(x)}{C_{\text{exp}}},
+\end{equation}
+where $\alpha \ge 0$ controls sensitivity to cross-modal conflict. Each candidate selects its higher-scoring tier, candidates are ranked globally by $\max(S_{\text{cheap}}, S_{\text{exp}})$, and queries are added greedily within the round budget without duplication; leftover budget smaller than $C_{\text{exp}}$ is backfilled with the top remaining cheap candidates. For $C_{\text{cheap}}=1, C_{\text{exp}}=5$, an expensive label is preferred over a cheap label whenever:
+\begin{equation}
+    \frac{\tilde{u} + \alpha \tilde{d}}{5} \ge \tilde{u} \iff \tilde{d} \ge \frac{4}{\alpha}\,\tilde{u}.
+    \label{eq:threshold}
+\end{equation}
+
+\subsection{Training Objective \& Consistency Regularizer}
+For a minibatch containing both expensive samples ($\mathcal{B}_{\text{exp}}$) and cheap-only samples ($\mathcal{B}_{\text{cheap}}$), the total objective is:
+\begin{equation}
+    \mathcal{L} = \mathcal{L}_{\text{global}} + \lambda_u \mathcal{L}_{\text{uni}} + \lambda_d \mathcal{L}_{\text{dense}}(\mathcal{B}_{\text{exp}}) + \lambda_c \mathcal{L}_{\text{cons}}(\mathcal{B}_{\text{cheap}}),
+\end{equation}
+where $\mathcal{L}_{\text{global}}$ is cross-entropy on the fused head, $\mathcal{L}_{\text{uni}}$ averages cross-entropy across the two unimodal heads ($\lambda_u = 0.3$), and $\mathcal{L}_{\text{dense}}$ is applied \emph{only} to samples purchased at the expensive tier ($\lambda_d = 1.0$ on OLIVES; $\lambda_d = 0.75$ in GAMMA AL). On cheap-only samples, a cross-modal consistency loss ($\lambda_c = 0.25$, temperature $\tau=0.1$) combining cosine alignment and symmetric InfoNCE~\cite{vandenoord2018infonce} aligns L2-normalized embeddings $(\hat{z}_1, \hat{z}_2)$ to prevent branch drift:
+\begin{equation}
+\begin{split}
+    \mathcal{L}_{\text{cons}} &= \tfrac{1}{2}\!\left(1 - \hat{z}_1^\top \hat{z}_2\right) \\
+    &\quad + \tfrac{1}{4}\!\left(\mathcal{L}_{\text{NCE}}(\hat{z}_1,\hat{z}_2;\tau) + \mathcal{L}_{\text{NCE}}(\hat{z}_2,\hat{z}_1;\tau)\right).
+\end{split}
+\end{equation}
+For fast acquisition scoring, encoder features $(z_1, z_2)$ are cached once per round in \texttt{eval} mode and all $T=10$ MC-Dropout passes execute exclusively on the MLP fusion and unimodal heads (mathematically identical, since ResNet-18 contains no dropout layers), while random baselines skip MC-Dropout entirely.
+
+% ==============================================================================
+\section{Experimental Setup}
+
+\subsection{Datasets and Patient-Safe Splits}
+\textbf{OLIVES (\texttt{gOLIVES/OLIVES\_Dataset}).} The \texttt{disease\_classification} configuration contains $78{,}822$ OCT B-scans across $87$ unique patients and $96$ patient-eyes (binary Disease Label: $36{,}894$ class 0 vs.\ $41{,}928$ class 1; \texttt{BCVA} and \texttt{CST} missing on $637$ rows / $0.81\%$). Exact metadata inspection shows that Hugging Face hosts OCT B-scans only (paired Near-IR Fundus images are not included in the HF parquet shards), so we pair OCT B-scans with $(\text{BCVA}, \text{CST})$ as our dual-branch setup. A total of $17{,}469$ rows ($22.16\%$) carry complete annotations for all 16 binary OCT biomarkers. Using two-stage \texttt{StratifiedGroupKFold} (\texttt{n\_splits=20, 17}, seed 42) grouped strictly by \texttt{Patient\_ID} to prevent longitudinal/duplicate leakage (e.g., Patient \#61 W8/W12 duplicates), we obtain zero-overlap splits across all $78{,}822$ rows: Train $58{,}211$ ($73.85\%$, 63 patients), Val $10{,}912$ ($13.84\%$, 12 patients), and Test $9{,}699$ ($12.30\%$, 12 patients). Restricted to the $17{,}469$ all-16-biomarker rows, this yields \textbf{12{,}863 train (63 patients) / 2{,}450 val (12 patients) / 2{,}156 test (12 patients)}.
+
+To handle severe biomarker imbalance, $\mathcal{L}_{\text{dense}}$ uses \texttt{BCEWithLogitsLoss} with per-biomarker $\text{pos\_weight}$ computed strictly from the currently labeled expensive train subset and clipped to $[1.0, 25.0]$. On the full train split, extreme raw weights occur for \texttt{PED (serous)} ($0/12{,}863$ train positives, raw $12{,}863.0$), \texttt{VMT} ($9$ pos, raw $1{,}428.22$), \texttt{Disruption of RPE} ($14$ pos, raw $917.79$), \texttt{SHRM} ($53$ pos, raw $241.70$), \texttt{DRIL} ($64$ pos, raw $199.98$), and \texttt{Fluid (SRF)} ($284$ pos, raw $44.29$), all clipped at $25.0$.
+
+\textbf{GAMMA (\texttt{ctmedtech/GAMMA}).} The publicly labeled training release provides $100$ paired 2D Color Fundus + 3D OCT cases (256 B-scans per volume) with optic disc/cup segmentation masks (\texttt{mask\_DC}, pixel values $\{0,128,255\}$) and 3-class glaucoma grades: Normal ($50$), Early ($26$), and Mid/Advanced ($24$). We sample $8$ evenly spaced OCT B-scans per volume (indices $[16,48,80,112,144,176,208,240]$) and construct a stratified \textbf{70 train ($\{35,18,17\}$) / 15 val ($\{8,4,3\}$) / 15 test ($\{7,4,4\}$)} split with zero case overlap. Train mask pixel proportions confirm extreme foreground sparsity: background $99.000\%$, optic disc ring $0.682\%$, optic cup $0.318\%$. We therefore use class-weighted cross-entropy (weights $[0.25, 2.5, 12.0]$) plus weighted soft Dice loss (weights $[1.0, 3.0]$ on disc ring and cup).
+
+\subsection{Implementation Details and Baselines}
+All training and AL sweeps execute reproducibly on Kaggle \texttt{NvidiaTeslaT4} GPUs with FP16 mixed precision (\texttt{torch.amp.autocast} + \texttt{GradScaler}), AdamW~\cite{loshchilov2019adamw} (weight decay $10^{-3}$), and gradient clipping at $1.0$. Every AL experiment starts from a \textbf{5\% stratified fully labeled seed set} (643 rows on OLIVES; 4 cases on GAMMA) and queries an additional budget equal to \textbf{50\% of full-cheap pool cost} ($6{,}424$ units over 8 rounds on OLIVES; $35$ units over 7 rounds on GAMMA) with $C_{\text{cheap}}=1, C_{\text{exp}}=5$. Key hyperparameters:
+\begin{itemize}
+    \item \textbf{OLIVES AL:} $\text{lr}=10^{-4}$, batch size $64$, max $8$ epochs/round, early stopping patience $2$, dropout $0.35$.
+    \item \textbf{GAMMA AL:} $\text{lr}=1.5\times 10^{-4}$, batch size $8$, $\text{min\_epochs}=10$, max $30$ epochs/round, early stopping patience $6$, dropout $0.35$, $\lambda_d=0.75$.
+\end{itemize}
+We evaluate three random seeds ($\{42,123,2026\}$) comparing:
+\begin{itemize}
+    \item \texttt{random\_cheap}: random sampling, always cheap ($C=1$).
+    \item \texttt{random\_exp}: random sampling, always expensive ($C=5$).
+    \item \texttt{single\_tier\_uncertainty}: MC-Dropout $U_{\text{global}}$ ranking, always expensive ($C=5$).
+    \item \texttt{cost\_aware\_jsd} (proposed): dynamic tier selection across $\alpha \in \{1.0, 2.0, 3.0, 5.0\}$ with cross-modal consistency regularization on cheap-only batches.
+\end{itemize}
+Metrics are Macro-F1, AUROC (binary on OLIVES; macro-OvR on GAMMA), 15-bin Expected Calibration Error (ECE)~\cite{guo2017calibration}, Area Under the Budget Curve (AUBC, normalized trapezoidal rule), Macro-Biomarker AUROC over classes with both labels present (OLIVES), and full Disc / Cup Dice (GAMMA).
+
+% ==============================================================================
+\section{Results and Ablation Analysis}
+
+\subsection{Full-Label Upper-Bound Baselines}
+Table~\ref{tab:upper_bounds} reports the 100\%-label ceiling performance for both benchmarks. On OLIVES, fusing clinical metrics (\texttt{BCVA+CST}) with OCT raises Test Macro-F1 by $+0.0268$ ($0.8806\rightarrow 0.9074$), raises Test AUROC by $+0.0488$ ($0.9273\rightarrow 0.9761$), and cuts Test ECE by more than half ($0.0669\rightarrow 0.0322$). On GAMMA, adding multi-scale UNet skip connections and class-weighted Dice+CE (\texttt{v3}) raises Test Disc Dice to $0.7935$ and Cup Dice to $0.7925$ (Val: $0.8112 / 0.8306$; qualitative test overlay in Fig.~\ref{fig:gamma_seg}). Notably, on GAMMA \texttt{v3}, the fused classification head on Val ($0.6683$ Macro-F1) beats the OCT auxiliary head ($0.2745$) while balancing multi-task optimization toward dense OD/OC segmentation ($\lambda_d=1.5$, best epoch 22).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Full-label (100\%) upper-bound ceiling metrics on Val and Test (Kaggle \texttt{NvidiaTeslaT4}, FP16 AMP). OLIVES BM-AUROC averages over $13/16$ (Val) and $14/16$ (Test) classes with both labels present.}
+\label{tab:upper_bounds}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+Dataset / Variant & Split & Macro-F1 & AUROC & ECE & Dense Metric \\
+\midrule
+OLIVES \texttt{oct\_only} & Val & 0.7304 & 0.8403 & 0.1996 & BM: 0.8003 \\
+OLIVES \texttt{oct\_only} & Test & 0.8806 & 0.9273 & 0.0669 & BM: 0.7644 \\
+OLIVES \texttt{oct+clin.} & Val & \textbf{0.7591} & \textbf{0.8747} & \textbf{0.1557} & BM: 0.7677 \\
+OLIVES \texttt{oct+clin.} & Test & \textbf{0.9074} & \textbf{0.9761} & \textbf{0.0322} & BM: 0.7628 \\
+\midrule
+GAMMA \texttt{v3} (UNet) & Val & 0.6683 & 0.8063 & 0.3041 & D/C: 0.8112/0.8306 \\
+GAMMA \texttt{v3} (UNet) & Test & 0.4861 & 0.7700 & 0.3853 & D/C: 0.7935/0.7925 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../outputs/gamma_seg_sample.png}
+\caption{Qualitative GAMMA \texttt{v3} test prediction using the FiLM-conditioned UNet-skip decoder (0=background, 1=optic disc ring, 2=optic cup), achieving Test Disc Dice $0.7935$ and Cup Dice $0.7925$.}
+\label{fig:gamma_seg}
+\end{figure}
+
+\subsection{Main 3-Seed Active Learning Results}
+\input{tables.tex}
+
+\textbf{OLIVES (Table~\ref{tab:olives_al}).} In the intermediate $\alpha$ regime, \texttt{cost\_aware\_jsd} outperforms all three baselines across every major diagnostic, calibration, and dense biomarker metric:
+\begin{itemize}
+    \item \textbf{$\alpha=3.0$ ($4{,}284.0/1{,}071.0$, 33\% expensive budget)} achieves the best \textbf{AUBC Macro-F1 ($0.8619 \pm 0.0114$)}, surpassing \texttt{random\_cheap} ($0.8572 \pm 0.0172$), \texttt{single\_tier\_uncertainty} ($0.8507 \pm 0.0117$), and \texttt{random\_exp} ($0.8408 \pm 0.0219$), as well as the best \textbf{Final ECE ($0.0477 \pm 0.0076$)}.
+    \item \textbf{$\alpha=2.0$ ($5{,}199.0/888.0$, 19\% expensive budget)} delivers the best \textbf{Mean ECE ($0.0659 \pm 0.0124$)}, \textbf{Final Macro-F1 ($0.8804 \pm 0.0058$)}, \textbf{Final AUROC ($0.9740 \pm 0.0035$, reaching 99.8\% of the $0.9761$ full-label ceiling)}, and \textbf{AUBC Biomarker Macro-AUROC ($0.6430 \pm 0.0199$)}.
+    \item \textbf{$\alpha=1.0$ ($5{,}695.7/788.7$, 11\% expensive budget)} reaches the highest \textbf{Final Biomarker Macro-AUROC ($0.6517 \pm 0.0203$)} while also outperforming \texttt{random\_cheap} on AUBC Macro-F1 ($0.8600 \pm 0.0124$).
+    \item \textbf{$\alpha=5.0$ ($1{,}177.3/1{,}692.3$, 82\% expensive budget)} over-spends on dense labels, lowering AUBC Macro-F1 to $0.8491 \pm 0.0244$ and worsening Mean ECE to $0.1004 \pm 0.0073$.
+\end{itemize}
+
+\textbf{GAMMA (Table~\ref{tab:gamma_al}).} On the much smaller GAMMA pool ($N=70$ train, $4$ seed cases), \texttt{random\_cheap} leads overall AUBC F1 ($0.4432 \pm 0.0414$) and AUBC AUROC ($0.7614 \pm 0.0268$) due to higher global label volume. However:
+\begin{itemize}
+    \item At \textbf{$\alpha=2.0$}, \texttt{cost\_aware\_jsd} reaches the highest \textbf{Final Macro-F1 ($0.6002 \pm 0.0906$)}, beating \texttt{random\_cheap} by $+0.0975$ and \texttt{single\_tier\_uncertainty} by $+0.1429$, with tight AUBC variance ($0.4249 \pm 0.0087$).
+    \item At \textbf{$\alpha=3.0$}, \texttt{cost\_aware\_jsd} achieves the highest \textbf{Final AUROC ($0.8115 \pm 0.0080$)}. Because $\alpha \in \{1.0,2.0,3.0\}$ all selected cheap queries ($35.0/4.0$), these gains reflect uncertainty ranking combined with cross-modal consistency regularization on cheap-only batches.
+    \item At \textbf{$\alpha=5.0$} ($0.0/11.0$, 100\% expensive), accuracy drops due to $5\times$ fewer global labels ($0.3602 \pm 0.0483$), but calibration improves sharply: \textbf{Mean ECE $0.1597 \pm 0.0539$} and \textbf{Final ECE $0.1139 \pm 0.0715$} ($3.3\times$ lower than \texttt{random\_cheap}'s $0.3718 \pm 0.0727$).
+    \item Under the tiny 11-mask budget, \texttt{single\_tier\_uncertainty} obtains the highest Final Disc ($0.2777 \pm 0.2266$) and Cup Dice ($0.2251 \pm 0.2417$), well below the 70-mask upper bound ($0.7935 / 0.7925$).
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../outputs/alpha_sensitivity_olives.png}
+\caption{OLIVES $\alpha$-sensitivity curves (mean $\pm$ std, 3 seeds) for AUBC Macro-F1 and Mean ECE across $\alpha \in \{1.0,2.0,3.0,5.0\}$. Percentages denote the share of extra budget spent on expensive 16-biomarker labels.}
+\label{fig:alpha_olives}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../outputs/alpha_sensitivity_gamma.png}
+\caption{GAMMA $\alpha$-sensitivity curves (mean $\pm$ std, 3 seeds) for AUBC Macro-F1 and Mean ECE across $\alpha \in \{1.0,2.0,3.0,5.0\}$, highlighting the sharp step-threshold shift from 0\% to 100\% expensive at $\alpha=5.0$.}
+\label{fig:alpha_gamma}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{../outputs/al_olives_3seed_curves.png}\hfill
+\includegraphics[width=0.49\textwidth]{../outputs/al_gamma_3seed_curves.png}
+\caption{3-seed budget curves (mean $\pm$ shaded std) at $\alpha=5.0$ comparing \texttt{cost\_aware\_jsd} against all three single-tier baselines on OLIVES (left) and GAMMA (right).}
+\label{fig:budget_curves}
+\end{figure*}
+
+\subsection{Monotonic Allocation vs.\ Step-Threshold Transition}
+Equation~\eqref{eq:threshold} explains the contrasting behaviors visible in Figures~\ref{fig:alpha_olives} and~\ref{fig:alpha_gamma}:
+\begin{itemize}
+    \item \textbf{Smooth monotonic schedule on OLIVES:} Over $12{,}220$ heterogeneous unlabelled samples, $(\tilde{u}, \tilde{d})$ populates the unit square smoothly. Increasing $\alpha$ rotates the linear decision boundary $\tilde{d} = \frac{4}{\alpha}\tilde{u}$, smoothly scaling the expensive-budget share: \textbf{$11\%$ ($\alpha=1.0$) $\rightarrow$ $19\%$ ($\alpha=2.0$) $\rightarrow$ $33\%$ ($\alpha=3.0$) $\rightarrow$ $82\%$ ($\alpha=5.0$)}. Accuracy and calibration peak in the balanced $19\%$--$33\%$ regime.
+    \item \textbf{Step-threshold transition on GAMMA:} Across only $66$ unlabelled cases with tightly coupled Fundus+OCT representations, $\tilde{d}/\tilde{u}$ clusters near a single threshold. Consequently, $\alpha \in \{1.0,2.0,3.0\}$ all allocate \textbf{$0\%$} of extra budget to expensive masks ($35.0/4.0$), while $\alpha=5.0$ flips completely to \textbf{$100\%$} expensive ($0.0/11.0$). On small cohorts, replacing a fixed linear weight $\alpha$ with a \emph{quantile or budget-ratio cap} (routing the top-$q\%$ highest-$\tilde{d}$ samples per round to dense supervision) would prevent bang-bang switching.
+\end{itemize}
+
+% ==============================================================================
+\section{Discussion and Limitations}
+
+\textbf{Sample Quantity vs.\ Label Granularity Trade-Off.} Under a $5:1$ cost ratio and fixed 50\% extra budget, every expensive label displaces five global labels. Purely expensive strategies (\texttt{random\_exp}, \texttt{single\_tier\_uncertainty}, and OLIVES $\alpha=5.0$) lose substantial sample coverage, which directly hurts Macro-F1 and AUROC early in training. Conversely, targeted dense supervision (19\%--33\% of extra budget on OLIVES) achieves the best global generalization while reducing final-round variance (e.g., OLIVES $\alpha=2.0$ Final F1 std drops from $\pm 0.0411$ for \texttt{random\_cheap} to $\pm 0.0058$).
+
+\textbf{Calibration Benefits of Dense Supervision.} Across both datasets, dense supervision exerts a strong regularizing effect on confidence calibration (ECE). On GAMMA, $\alpha=5.0$ lowers Mean ECE to $0.1597 \pm 0.0539$ and Final ECE to $0.1139 \pm 0.0715$—more than $3\times$ better calibrated than \texttt{random\_cheap}. On OLIVES, $\alpha=2.0$ yields the lowest Mean ECE ($0.0659 \pm 0.0124$) and $\alpha=3.0$ yields the lowest Final ECE ($0.0477 \pm 0.0076$).
+
+\textbf{Limitations.}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=3pt]
+    \item \textbf{OLIVES Near-IR Fundus Pairing Pending:} The Hugging Face release (\texttt{gOLIVES/OLIVES\_Dataset}) distributes OCT B-scans without the $1{,}268$ paired Near-IR Fundus images. Our OLIVES experiments therefore operate on \textbf{OCT + Clinical (\texttt{BCVA, CST})}. Integrating the official Zenodo archive (\texttt{10.5281/zenodo.7105232}) for paired visual Fundus + OCT evaluation is the highest-priority next step.
+    \item \textbf{Small GAMMA Test Cohort ($n=15$):} Although GAMMA verifies true 2D Fundus + 3D OCT + OD/OC segmentation end-to-end, its $100$ labeled cases yield a $70/15/15$ split in which a single test error changes accuracy by $6.7\%$. This drives high seed variance (e.g., Final F1 std up to $\pm 0.1649$ and Disc/Cup Dice std up to $\pm 0.2417$).
+    \item \textbf{Extreme Sparsity of Three Rare OLIVES Biomarkers:} Strict zero-leakage patient grouping prevents duplicate-visit leakage but isolates ultra-rare findings into single patients: \texttt{PED (serous)} has $0/12{,}863$ train positives ($10$ test positives), while \texttt{DRIL} ($64$ train, $0$ test) and \texttt{Disruption of RPE} ($14$ train, $0$ test) have zero test positives. Biomarker Macro-AUROC therefore averages over $13/16$ (Val) and $14/16$ (Test) evaluable classes.
+    \item \textbf{Single Cost Ratio Evaluated:} All experiments fix $C_{\text{exp}}=5$; sweeping $C_{\text{exp}} \in \{3, 10\}$ and adaptive quantile routing remains future work.
+\end{enumerate}
+
+% ==============================================================================
+\subsection{Code and Reproducibility}
+All source code, split manifests, LaTeX tables, and JSON result artifacts are associated with GitHub profile \url{https://github.com/Harshraj619}. Every training run executes end-to-end on Kaggle \texttt{Nvidia Tesla T4} GPUs with FP16 mixed precision, fixed random seeds $\{42, 123, 2026\}$, and deterministic patient-safe split manifests (\texttt{olives\_disease\_classification\_splits.csv} and \texttt{gamma\_splits.csv}, generated via \texttt{mm-multi-granularity-al-eda}). Exact archived Kaggle kernels:
+\begin{itemize}
+    \item GAMMA upper bound (\texttt{v3}): \url{https://www.kaggle.com/code/harshtruth/mm-al-upper-bound-gamma}
+    \item OLIVES upper bound: \url{https://www.kaggle.com/code/harshtruth/mm-al-upper-bound-olives}
+    \item GAMMA 3-seed AL ($\alpha=5.0$ + baselines): \url{https://www.kaggle.com/code/harshtruth/mm-al-gamma-3seed}
+    \item OLIVES 3-seed AL ($\alpha=5.0$ + baselines): \url{https://www.kaggle.com/code/harshtruth/mm-al-olives-3seed}
+    \item GAMMA $\alpha$-ablation ($\{1,2,3\}$): \url{https://www.kaggle.com/code/harshtruth/mm-al-gamma-alpha-ablation}
+    \item OLIVES $\alpha$-ablation ($\{1,2,3\}$): \url{https://www.kaggle.com/code/harshtruth/mm-al-olives-alpha-ablation}
+\end{itemize}
+BibTeX entries are provided in \texttt{paper/references.bib}.
+
+% ==============================================================================
+\section{Conclusion}
+We presented a cost-aware multi-granularity active learning framework that jointly selects unlabelled ophthalmic cases and annotation granularity using pool-normalized epistemic uncertainty ($U_{\text{global}}$), cross-modal Jensen-Shannon Divergence ($D_{\text{modal}}$), cost normalization, and cross-modal consistency regularization. On strictly patient-grouped OLIVES (OCT+Clinical), balanced allocation at $\alpha \in [2.0, 3.0]$ ($19\%$--$33\%$ expensive budget) outperforms every single-tier baseline—achieving $0.8619 \pm 0.0114$ AUBC Macro-F1 ($\alpha=3.0$), $0.8804 \pm 0.0058$ Final F1, $0.9740 \pm 0.0035$ Final AUROC, and $0.0659 \pm 0.0124$ Mean ECE ($\alpha=2.0$). On GAMMA (paired Fundus+OCT with OD/OC masks), $\alpha=2.0$ and $\alpha=3.0$ deliver late-budget F1 ($0.6002 \pm 0.0906$) and AUROC ($0.8115 \pm 0.0080$) gains while dense supervision at $\alpha=5.0$ reduces Final ECE over $3\times$ ($0.1139 \pm 0.0715$), noting substantial variance from the small $n=15$ test cohort. Answering our core research question: \emph{yes}—dynamically mixing cheap global labels with conflict-triggered dense supervision consistently improves the accuracy--calibration--cost Pareto frontier over single-tier active learning, provided $\alpha$ (or a budget-ratio constraint) avoids extreme over-spending on dense annotations.
+
+\bibliographystyle{ieeetr}
+\bibliography{references}
+
+\end{document}

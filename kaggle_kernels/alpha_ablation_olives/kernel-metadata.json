@@ -1,0 +1,16 @@
+{
+  "id": "harshtruth/mm-al-olives-alpha-ablation",
+  "title": "MM AL OLIVES Alpha Ablation",
+  "code_file": "run_alpha_ablation_olives.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

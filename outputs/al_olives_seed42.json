@@ -1,0 +1,3544 @@
+{
+  "dataset": "OLIVES (disease_classification, 17,469 all-16-biomarker rows)",
+  "modality": "Dual-Branch OCT + Clinical (BCVA, CST); Near-IR Fundus pending Zenodo pairing",
+  "seed": 42,
+  "c_cheap": 1.0,
+  "c_exp": 5.0,
+  "alpha": 1.0,
+  "seed_fraction": 0.05,
+  "results": {
+    "random_cheap": {
+      "strategy": "random_cheap",
+      "seed": 42,
+      "aubc_macro_f1": 0.8427,
+      "aubc_auroc": 0.9575,
+      "aubc_biomarker_macro_auroc": 0.6393,
+      "mean_ece": 0.0615,
+      "history": [
+        {
+          "round": 0,
+          "extra_budget_spent": 0.0,
+          "budget_pct_of_full_cheap": 0.0,
+          "n_labeled": 643,
+          "n_cheap": 0,
+          "n_expensive": 643,
+          "macro_f1": 0.8453,
+          "auroc": 0.948,
+          "accuracy": 0.8609,
+          "ece": 0.0628,
+          "biomarker_macro_auroc": 0.5853,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.2738,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.4396,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.3543,
+              "f1": 0.0436
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.6323,
+              "f1": 0.1485
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.3655,
+              "f1": 0.7718
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.5835,
+              "f1": 0.1548
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4035,
+              "f1": 0.5555
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.5851,
+              "f1": 0.2407
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.63,
+              "f1": 0.5793
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.4598,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.84,
+              "f1": 0.6303
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7079,
+              "f1": 0.6144
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.8706,
+              "f1": 0.0945
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.8743,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.4477,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 1,
+          "extra_budget_spent": 803.0,
+          "budget_pct_of_full_cheap": 6.2,
+          "n_labeled": 1446,
+          "n_cheap": 803,
+          "n_expensive": 643,
+          "macro_f1": 0.8182,
+          "auroc": 0.9419,
+          "accuracy": 0.8395,
+          "ece": 0.1147,
+          "biomarker_macro_auroc": 0.5709,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.2607,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.5878,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.3494,
+              "f1": 0.0491
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.4308,
+              "f1": 0.089
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.3547,
+              "f1": 0.7212
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.6208,
+              "f1": 0.0045
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4642,
+              "f1": 0.5801
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.5244,
+              "f1": 0.249
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6684,
+              "f1": 0.5505
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.4543,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8094,
+              "f1": 0.6249
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.6917,
+              "f1": 0.6007
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.8705,
+              "f1": 0.1813
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.611,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.5558,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 2,
+          "extra_budget_spent": 1606.0,
+          "budget_pct_of_full_cheap": 12.5,
+          "n_labeled": 2249,
+          "n_cheap": 1606,
+          "n_expensive": 643,
+          "macro_f1": 0.8378,
+          "auroc": 0.9493,
+          "accuracy": 0.8571,
+          "ece": 0.0949,
+          "biomarker_macro_auroc": 0.6256,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.2502,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.648,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.5193,
+              "f1": 0.0501
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.7669,
+              "f1": 0.2536
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.3849,
+              "f1": 0.7107
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.665,
+              "f1": 0.0
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4813,
+              "f1": 0.5722
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.4375,
+              "f1": 0.1742
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6071,
+              "f1": 0.5397
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.4492,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.816,
+              "f1": 0.6071
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7325,
+              "f1": 0.5946
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.8958,
+              "f1": 0.0
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.82,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.5356,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 3,
+          "extra_budget_spent": 2409.0,
+          "budget_pct_of_full_cheap": 18.7,
+          "n_labeled": 3052,
+          "n_cheap": 2409,
+          "n_expensive": 643,
+          "macro_f1": 0.8526,
+          "auroc": 0.9617,
+          "accuracy": 0.8673,
+          "ece": 0.0477,
+          "biomarker_macro_auroc": 0.6072,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.2587,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.7024,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.3731,
+              "f1": 0.0227
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.6449,
+              "f1": 0.1362
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.3797,
+              "f1": 0.7881
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.5979,
+              "f1": 0.0981
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4569,
+              "f1": 0.5788
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.6575,
+              "f1": 0.2517
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6253,
+              "f1": 0.5629
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.4776,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8438,
+              "f1": 0.6047
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7163,
+              "f1": 0.579
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.8951,
+              "f1": 0.0
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.7041,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.4265,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 4,
+          "extra_budget_spent": 3212.0,
+          "budget_pct_of_full_cheap": 25.0,
+          "n_labeled": 3855,
+          "n_cheap": 3212,
+          "n_expensive": 643,
+          "macro_f1": 0.833,
+          "auroc": 0.9615,
+          "accuracy": 0.8432,
+          "ece": 0.0389,
+          "biomarker_macro_auroc": 0.6412,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.2655,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.8048,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.3981,
+              "f1": 0.0349
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.7357,
+              "f1": 0.0744
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.3715,
+              "f1": 0.7919
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.581,
+              "f1": 0.1707
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4562,
+              "f1": 0.5614
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.6413,
+              "f1": 0.215
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6511,
+              "f1": 0.5717
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.5737,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8431,
+              "f1": 0.6656
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7383,
+              "f1": 0.6321
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.8803,
+              "f1": 0.0
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.8157,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.4856,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 5,
+          "extra_budget_spent": 4015.0,
+          "budget_pct_of_full_cheap": 31.2,
+          "n_labeled": 4658,
+          "n_cheap": 4015,
+          "n_expensive": 643,
+          "macro_f1": 0.8572,
+          "auroc": 0.9647,
+          "accuracy": 0.8692,
+          "ece": 0.0494,
+          "biomarker_macro_auroc": 0.6734,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.3164,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.747,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.4039,
+              "f1": 0.0297
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.8154,
+              "f1": 0.1096
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.5895,
+              "f1": 0.7912
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.6173,
+              "f1": 0.3542
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4098,
+              "f1": 0.5756
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.7486,
+              "f1": 0.3879
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6244,
+              "f1": 0.5805
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.7882,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8371,
+              "f1": 0.6854
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7404,
+              "f1": 0.6485
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.9409,
+              "f1": 0.2672
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.6221,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.5434,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 6,
+          "extra_budget_spent": 4818.0,
+          "budget_pct_of_full_cheap": 37.5,
+          "n_labeled": 5461,
+          "n_cheap": 4818,
+          "n_expensive": 643,
+          "macro_f1": 0.8451,
+          "auroc": 0.9542,
+          "accuracy": 0.8599,
+          "ece": 0.0381,
+          "biomarker_macro_auroc": 0.671,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.3165,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.6587,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.4101,
+              "f1": 0.0354
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.8353,
+              "f1": 0.415
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.4863,
+              "f1": 0.7665
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.6163,
+              "f1": 0.4147
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4031,
+              "f1": 0.5794
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.7946,
+              "f1": 0.3241
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6556,
+              "f1": 0.5717
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.6785,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8453,
+              "f1": 0.6761
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7585,
+              "f1": 0.6476
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.9109,
+              "f1": 0.0
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.8299,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.5113,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 7,
+          "extra_budget_spent": 5621.0,
+          "budget_pct_of_full_cheap": 43.7,
+          "n_labeled": 6264,
+          "n_cheap": 5621,
+          "n_expensive": 643,
+          "macro_f1": 0.8648,
+          "auroc": 0.971,
+          "accuracy": 0.8766,
+          "ece": 0.0495,
+          "biomarker_macro_auroc": 0.689,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.3116,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.8322,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.4336,
+              "f1": 0.0393
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.7961,
+              "f1": 0.2747
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.5933,
+              "f1": 0.7935
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.6431,
+              "f1": 0.4536
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.3852,
+              "f1": 0.5763
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.6834,
+              "f1": 0.2442
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6002,
+              "f1": 0.5446
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.858,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8435,
+              "f1": 0.6819
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7622,
+              "f1": 0.6367
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.9036,
+              "f1": 0.1176
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.7838,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.5282,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 8,
+          "extra_budget_spent": 6424.0,
+          "budget_pct_of_full_cheap": 49.9,
+          "n_labeled": 7067,
+          "n_cheap": 6424,
+          "n_expensive": 643,
+          "macro_f1": 0.8206,
+          "auroc": 0.9632,
+          "accuracy": 0.8321,
+          "ece": 0.0577,
+          "biomarker_macro_auroc": 0.6873,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.2853,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.9003,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.4289,
+              "f1": 0.0312
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.8051,
+              "f1": 0.2143
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.5086,
+              "f1": 0.7882
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.6229,
+              "f1": 0.2513
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.3918,
+              "f1": 0.5803
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.7613,
+              "f1": 0.2682
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6296,
+              "f1": 0.5565
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.6538,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8411,
+              "f1": 0.684
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7324,
+              "f1": 0.6203
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.9384,
+              "f1": 0.0
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.8478,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.5605,
+              "f1": 0.0
+            }
+          }
+        }
+      ]
+    },
+    "random_exp": {
+      "strategy": "random_exp",
+      "seed": 42,
+      "aubc_macro_f1": 0.8405,
+      "aubc_auroc": 0.9465,
+      "aubc_biomarker_macro_auroc": 0.6242,
+      "mean_ece": 0.0819,
+      "history": [
+        {
+          "round": 0,
+          "extra_budget_spent": 0.0,
+          "budget_pct_of_full_cheap": 0.0,
+          "n_labeled": 643,
+          "n_cheap": 0,
+          "n_expensive": 643,
+          "macro_f1": 0.8453,
+          "auroc": 0.948,
+          "accuracy": 0.8609,
+          "ece": 0.0628,
+          "biomarker_macro_auroc": 0.5853,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.2738,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.4396,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.3543,
+              "f1": 0.0436
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.6323,
+              "f1": 0.1485
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.3655,
+              "f1": 0.7718
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.5835,
+              "f1": 0.1548
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4035,
+              "f1": 0.5555
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.5851,
+              "f1": 0.2407
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.63,
+              "f1": 0.5793
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.4598,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.84,
+              "f1": 0.6303
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7079,
+              "f1": 0.6144
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.8706,
+              "f1": 0.0945
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.8743,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.4477,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 1,
+          "extra_budget_spent": 800.0,
+          "budget_pct_of_full_cheap": 6.2,
+          "n_labeled": 803,
+          "n_cheap": 0,
+          "n_expensive": 803,
+          "macro_f1": 0.8051,
+          "auroc": 0.9398,
+          "accuracy": 0.8293,
+          "ece": 0.1128,
+          "biomarker_macro_auroc": 0.56,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.2375,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.5112,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.354,
+              "f1": 0.0511
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.4408,
+              "f1": 0.0742
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.3801,
+              "f1": 0.7027
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.6218,
+              "f1": 0.0151
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4738,
+              "f1": 0.5762
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.5447,
+              "f1": 0.274
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.64,
+              "f1": 0.5353
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.4949,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.7865,
+              "f1": 0.456
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.69,
+              "f1": 0.5139
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.6176,
+              "f1": 0.0914
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.7812,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.5031,
+              "f1": 0.0346
+            }
+          }
+        },
+        {
+          "round": 2,
+          "extra_budget_spent": 1600.0,
+          "budget_pct_of_full_cheap": 12.4,
+          "n_labeled": 963,
+          "n_cheap": 0,
+          "n_expensive": 963,
+          "macro_f1": 0.8229,
+          "auroc": 0.9413,
+          "accuracy": 0.8432,
+          "ece": 0.1184,
+          "biomarker_macro_auroc": 0.6327,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.258,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.779,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.4053,
+              "f1": 0.0549
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.5062,
+              "f1": 0.11
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.3778,
+              "f1": 0.7273
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.642,
+              "f1": 0.0
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4556,
+              "f1": 0.568
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.5161,
+              "f1": 0.1918
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6587,
+              "f1": 0.5455
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.6425,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.822,
+              "f1": 0.5953
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7386,
+              "f1": 0.5756
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.8343,
+              "f1": 0.2185
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.7328,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.7469,
+              "f1": 0.0248
+            }
+          }
+        },
+        {
+          "round": 3,
+          "extra_budget_spent": 2400.0,
+          "budget_pct_of_full_cheap": 18.7,
+          "n_labeled": 1123,
+          "n_cheap": 0,
+          "n_expensive": 1123,
+          "macro_f1": 0.8674,
+          "auroc": 0.9491,
+          "accuracy": 0.8827,
+          "ece": 0.0615,
+          "biomarker_macro_auroc": 0.6381,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.3184,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.451,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.387,
+              "f1": 0.0354
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.8188,
+              "f1": 0.3023
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.5629,
+              "f1": 0.7937
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.6118,
+              "f1": 0.2597
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.3901,
+              "f1": 0.5707
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.7816,
+              "f1": 0.3614
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6541,
+              "f1": 0.5698
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.513,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8356,
+              "f1": 0.6633
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7368,
+              "f1": 0.6473
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.9158,
+              "f1": 0.2535
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.8444,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.4302,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 4,
+          "extra_budget_spent": 3200.0,
+          "budget_pct_of_full_cheap": 24.9,
+          "n_labeled": 1283,
+          "n_cheap": 0,
+          "n_expensive": 1283,
+          "macro_f1": 0.853,
+          "auroc": 0.9542,
+          "accuracy": 0.8683,
+          "ece": 0.0679,
+          "biomarker_macro_auroc": 0.6697,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.3039,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.678,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.422,
+              "f1": 0.0384
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.8194,
+              "f1": 0.2045
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.4287,
+              "f1": 0.7935
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.6422,
+              "f1": 0.3921
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4479,
+              "f1": 0.5844
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.6026,
+              "f1": 0.2306
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6456,
+              "f1": 0.5848
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.6996,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.84,
+              "f1": 0.6061
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7236,
+              "f1": 0.591
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.9222,
+              "f1": 0.2295
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.911,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.5936,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 5,
+          "extra_budget_spent": 4000.0,
+          "budget_pct_of_full_cheap": 31.1,
+          "n_labeled": 1443,
+          "n_cheap": 0,
+          "n_expensive": 1443,
+          "macro_f1": 0.8758,
+          "auroc": 0.9512,
+          "accuracy": 0.8901,
+          "ece": 0.0443,
+          "biomarker_macro_auroc": 0.6518,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.3202,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.6554,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.4557,
+              "f1": 0.0602
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.7356,
+              "f1": 0.1852
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.6003,
+              "f1": 0.7928
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.5756,
+              "f1": 0.2724
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4321,
+              "f1": 0.5805
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.8147,
+              "f1": 0.4229
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6152,
+              "f1": 0.5703
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.3805,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8384,
+              "f1": 0.6862
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7512,
+              "f1": 0.638
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.9195,
+              "f1": 0.2738
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.8838,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.4673,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 6,
+          "extra_budget_spent": 4800.0,
+          "budget_pct_of_full_cheap": 37.3,
+          "n_labeled": 1603,
+          "n_cheap": 0,
+          "n_expensive": 1603,
+          "macro_f1": 0.8132,
+          "auroc": 0.9436,
+          "accuracy": 0.8358,
+          "ece": 0.1183,
+          "biomarker_macro_auroc": 0.6077,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.2557,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.7161,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.5281,
+              "f1": 0.0536
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.4674,
+              "f1": 0.0593
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.3462,
+              "f1": 0.7102
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.6037,
+              "f1": 0.0
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4848,
+              "f1": 0.5737
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.6897,
+              "f1": 0.3005
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6039,
+              "f1": 0.5453
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.1898,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.829,
+              "f1": 0.625
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7441,
+              "f1": 0.6172
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.8835,
+              "f1": 0.0952
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.8512,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.5708,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 7,
+          "extra_budget_spent": 5600.0,
+          "budget_pct_of_full_cheap": 43.5,
+          "n_labeled": 1763,
+          "n_cheap": 0,
+          "n_expensive": 1763,
+          "macro_f1": 0.8392,
+          "auroc": 0.944,
+          "accuracy": 0.8562,
+          "ece": 0.0789,
+          "biomarker_macro_auroc": 0.6217,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.2793,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.6086,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.405,
+              "f1": 0.0522
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.4537,
+              "f1": 0.0722
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.3751,
+              "f1": 0.7728
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.6244,
+              "f1": 0.275
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.5361,
+              "f1": 0.5897
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.6595,
+              "f1": 0.2556
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6515,
+              "f1": 0.5884
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.4742,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8222,
+              "f1": 0.606
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7432,
+              "f1": 0.6022
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.9238,
+              "f1": 0.096
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.8043,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.6229,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 8,
+          "extra_budget_spent": 6400.0,
+          "budget_pct_of_full_cheap": 49.8,
+          "n_labeled": 1923,
+          "n_cheap": 0,
+          "n_expensive": 1923,
+          "macro_f1": 0.8496,
+          "auroc": 0.9489,
+          "accuracy": 0.8646,
+          "ece": 0.0722,
+          "biomarker_macro_auroc": 0.6383,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.2925,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.7172,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.3684,
+              "f1": 0.0274
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.7542,
+              "f1": 0.216
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.3904,
+              "f1": 0.7843
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.6468,
+              "f1": 0.2098
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4333,
+              "f1": 0.5747
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.7684,
+              "f1": 0.3292
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6721,
+              "f1": 0.5912
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.4991,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8082,
+              "f1": 0.6487
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7309,
+              "f1": 0.5999
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.9163,
+              "f1": 0.0755
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.6825,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.5487,
+              "f1": 0.0385
+            }
+          }
+        }
+      ]
+    },
+    "single_tier_uncertainty": {
+      "strategy": "single_tier_uncertainty",
+      "seed": 42,
+      "aubc_macro_f1": 0.8374,
+      "aubc_auroc": 0.9499,
+      "aubc_biomarker_macro_auroc": 0.6182,
+      "mean_ece": 0.1163,
+      "history": [
+        {
+          "round": 0,
+          "extra_budget_spent": 0.0,
+          "budget_pct_of_full_cheap": 0.0,
+          "n_labeled": 643,
+          "n_cheap": 0,
+          "n_expensive": 643,
+          "macro_f1": 0.8453,
+          "auroc": 0.948,
+          "accuracy": 0.8609,
+          "ece": 0.0628,
+          "biomarker_macro_auroc": 0.5853,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.2738,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.4396,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.3543,
+              "f1": 0.0436
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.6323,
+              "f1": 0.1485
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.3655,
+              "f1": 0.7718
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.5835,
+              "f1": 0.1548
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4035,
+              "f1": 0.5555
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.5851,
+              "f1": 0.2407
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.63,
+              "f1": 0.5793
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.4598,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.84,
+              "f1": 0.6303
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7079,
+              "f1": 0.6144
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.8706,
+              "f1": 0.0945
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.8743,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.4477,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 1,
+          "extra_budget_spent": 800.0,
+          "budget_pct_of_full_cheap": 6.2,
+          "n_labeled": 803,
+          "n_cheap": 0,
+          "n_expensive": 803,
+          "macro_f1": 0.8224,
+          "auroc": 0.9435,
+          "accuracy": 0.8432,
+          "ece": 0.1679,
+          "biomarker_macro_auroc": 0.5935,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.2551,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.7258,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.4091,
+              "f1": 0.0511
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.3477,
+              "f1": 0.0701
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.371,
+              "f1": 0.7168
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.6546,
+              "f1": 0.172
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4764,
+              "f1": 0.5371
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.5192,
+              "f1": 0.2326
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6594,
+              "f1": 0.5419
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.6359,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8029,
+              "f1": 0.5703
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7306,
+              "f1": 0.5737
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.8159,
+              "f1": 0.106
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.6255,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.5347,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 2,
+          "extra_budget_spent": 1600.0,
+          "budget_pct_of_full_cheap": 12.4,
+          "n_labeled": 963,
+          "n_cheap": 0,
+          "n_expensive": 963,
+          "macro_f1": 0.8357,
+          "auroc": 0.943,
+          "accuracy": 0.8534,
+          "ece": 0.1381,
+          "biomarker_macro_auroc": 0.6179,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.2552,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.8462,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.3913,
+              "f1": 0.0522
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.5592,
+              "f1": 0.1164
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.3737,
+              "f1": 0.7064
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.5872,
+              "f1": 0.0387
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.5366,
+              "f1": 0.5814
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.6595,
+              "f1": 0.3186
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6917,
+              "f1": 0.5578
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.5591,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8185,
+              "f1": 0.5611
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7049,
+              "f1": 0.5243
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.6317,
+              "f1": 0.1154
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.4901,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.801,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 3,
+          "extra_budget_spent": 2400.0,
+          "budget_pct_of_full_cheap": 18.7,
+          "n_labeled": 1123,
+          "n_cheap": 0,
+          "n_expensive": 1123,
+          "macro_f1": 0.8467,
+          "auroc": 0.943,
+          "accuracy": 0.8613,
+          "ece": 0.0477,
+          "biomarker_macro_auroc": 0.6368,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.3148,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.4554,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.3338,
+              "f1": 0.046
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.817,
+              "f1": 0.3411
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.4947,
+              "f1": 0.7889
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.6063,
+              "f1": 0.1957
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.3977,
+              "f1": 0.5765
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.6708,
+              "f1": 0.2762
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6683,
+              "f1": 0.5771
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.4953,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8326,
+              "f1": 0.6907
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7293,
+              "f1": 0.6446
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.9183,
+              "f1": 0.2703
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.8951,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.6006,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 4,
+          "extra_budget_spent": 3200.0,
+          "budget_pct_of_full_cheap": 24.9,
+          "n_labeled": 1283,
+          "n_cheap": 0,
+          "n_expensive": 1283,
+          "macro_f1": 0.7996,
+          "auroc": 0.9419,
+          "accuracy": 0.8256,
+          "ece": 0.1558,
+          "biomarker_macro_auroc": 0.6185,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.2463,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.8192,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.3829,
+              "f1": 0.0471
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.4602,
+              "f1": 0.0435
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.3776,
+              "f1": 0.7182
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.6451,
+              "f1": 0.0354
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4638,
+              "f1": 0.5722
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.5627,
+              "f1": 0.2097
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6548,
+              "f1": 0.5408
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.704,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8138,
+              "f1": 0.6285
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7059,
+              "f1": 0.5391
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.7444,
+              "f1": 0.1135
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.7208,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.603,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 5,
+          "extra_budget_spent": 4000.0,
+          "budget_pct_of_full_cheap": 31.1,
+          "n_labeled": 1443,
+          "n_cheap": 0,
+          "n_expensive": 1443,
+          "macro_f1": 0.8594,
+          "auroc": 0.9571,
+          "accuracy": 0.872,
+          "ece": 0.1145,
+          "biomarker_macro_auroc": 0.6059,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.2523,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.7279,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.4163,
+              "f1": 0.0487
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.5249,
+              "f1": 0.0897
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.3504,
+              "f1": 0.7025
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.6523,
+              "f1": 0.0505
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4833,
+              "f1": 0.58
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.6658,
+              "f1": 0.266
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6554,
+              "f1": 0.5523
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.6591,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8231,
+              "f1": 0.6385
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.731,
+              "f1": 0.6033
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.799,
+              "f1": 0.0
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.3816,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.6127,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 6,
+          "extra_budget_spent": 4800.0,
+          "budget_pct_of_full_cheap": 37.3,
+          "n_labeled": 1603,
+          "n_cheap": 0,
+          "n_expensive": 1603,
+          "macro_f1": 0.8513,
+          "auroc": 0.9615,
+          "accuracy": 0.8664,
+          "ece": 0.1168,
+          "biomarker_macro_auroc": 0.6507,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.2781,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.9338,
+              "f1": 0.0237
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.3366,
+              "f1": 0.0371
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.5586,
+              "f1": 0.0383
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.365,
+              "f1": 0.7348
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.6156,
+              "f1": 0.2101
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4469,
+              "f1": 0.5752
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.7471,
+              "f1": 0.3091
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6412,
+              "f1": 0.536
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.5104,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8282,
+              "f1": 0.6474
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7281,
+              "f1": 0.5668
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.9018,
+              "f1": 0.2154
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.7609,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.7354,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 7,
+          "extra_budget_spent": 5600.0,
+          "budget_pct_of_full_cheap": 43.5,
+          "n_labeled": 1763,
+          "n_cheap": 0,
+          "n_expensive": 1763,
+          "macro_f1": 0.8306,
+          "auroc": 0.9533,
+          "accuracy": 0.8506,
+          "ece": 0.137,
+          "biomarker_macro_auroc": 0.6055,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.2592,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.7686,
+              "f1": 0.0094
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.3255,
+              "f1": 0.0528
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.5018,
+              "f1": 0.069
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.3327,
+              "f1": 0.7531
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.6495,
+              "f1": 0.1266
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.5261,
+              "f1": 0.556
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.7201,
+              "f1": 0.3109
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6433,
+              "f1": 0.5551
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.3894,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8317,
+              "f1": 0.6393
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7163,
+              "f1": 0.5561
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.8616,
+              "f1": 0.0
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.5232,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.6869,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 8,
+          "extra_budget_spent": 6400.0,
+          "budget_pct_of_full_cheap": 49.8,
+          "n_labeled": 1923,
+          "n_cheap": 0,
+          "n_expensive": 1923,
+          "macro_f1": 0.8618,
+          "auroc": 0.9644,
+          "accuracy": 0.8734,
+          "ece": 0.1064,
+          "biomarker_macro_auroc": 0.6485,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.2606,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.5516,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.4849,
+              "f1": 0.0546
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.7494,
+              "f1": 0.1935
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.379,
+              "f1": 0.7656
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.651,
+              "f1": 0.0547
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4492,
+              "f1": 0.5748
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.615,
+              "f1": 0.2543
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6435,
+              "f1": 0.5602
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.5989,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8272,
+              "f1": 0.5901
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7184,
+              "f1": 0.6001
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.8623,
+              "f1": 0.0
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.8645,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.6841,
+              "f1": 0.0
+            }
+          }
+        }
+      ]
+    },
+    "cost_aware_jsd": {
+      "strategy": "cost_aware_jsd",
+      "seed": 42,
+      "aubc_macro_f1": 0.8655,
+      "aubc_auroc": 0.9545,
+      "aubc_biomarker_macro_auroc": 0.6384,
+      "mean_ece": 0.0646,
+      "history": [
+        {
+          "round": 0,
+          "extra_budget_spent": 0.0,
+          "budget_pct_of_full_cheap": 0.0,
+          "n_labeled": 643,
+          "n_cheap": 0,
+          "n_expensive": 643,
+          "macro_f1": 0.8453,
+          "auroc": 0.948,
+          "accuracy": 0.8609,
+          "ece": 0.0628,
+          "biomarker_macro_auroc": 0.5853,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.2738,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.4396,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.3543,
+              "f1": 0.0436
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.6323,
+              "f1": 0.1485
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.3655,
+              "f1": 0.7718
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.5835,
+              "f1": 0.1548
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4035,
+              "f1": 0.5555
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.5851,
+              "f1": 0.2407
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.63,
+              "f1": 0.5793
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.4598,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.84,
+              "f1": 0.6303
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7079,
+              "f1": 0.6144
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.8706,
+              "f1": 0.0945
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.8743,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.4477,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 1,
+          "extra_budget_spent": 803.0,
+          "budget_pct_of_full_cheap": 6.2,
+          "n_labeled": 1446,
+          "n_cheap": 803,
+          "n_expensive": 643,
+          "macro_f1": 0.8232,
+          "auroc": 0.9375,
+          "accuracy": 0.8432,
+          "ece": 0.1234,
+          "biomarker_macro_auroc": 0.6033,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.2623,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.7217,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.3629,
+              "f1": 0.0522
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.5419,
+              "f1": 0.0823
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.3704,
+              "f1": 0.6974
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.6134,
+              "f1": 0.0222
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4282,
+              "f1": 0.5737
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.5847,
+              "f1": 0.236
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6321,
+              "f1": 0.5725
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.4739,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8234,
+              "f1": 0.6279
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7494,
+              "f1": 0.6202
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.8762,
+              "f1": 0.1875
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.6451,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.623,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 2,
+          "extra_budget_spent": 1606.0,
+          "budget_pct_of_full_cheap": 12.5,
+          "n_labeled": 2241,
+          "n_cheap": 1596,
+          "n_expensive": 645,
+          "macro_f1": 0.8518,
+          "auroc": 0.9362,
+          "accuracy": 0.8673,
+          "ece": 0.054,
+          "biomarker_macro_auroc": 0.674,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.3098,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.711,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.4556,
+              "f1": 0.0322
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.8208,
+              "f1": 0.2958
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.5799,
+              "f1": 0.7917
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.5905,
+              "f1": 0.1554
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.404,
+              "f1": 0.5797
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.493,
+              "f1": 0.2592
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.608,
+              "f1": 0.582
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.8475,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.816,
+              "f1": 0.6859
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7373,
+              "f1": 0.6453
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.9381,
+              "f1": 0.3104
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.8643,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.5705,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 3,
+          "extra_budget_spent": 2409.0,
+          "budget_pct_of_full_cheap": 18.7,
+          "n_labeled": 2592,
+          "n_cheap": 1834,
+          "n_expensive": 758,
+          "macro_f1": 0.8401,
+          "auroc": 0.9514,
+          "accuracy": 0.8548,
+          "ece": 0.0416,
+          "biomarker_macro_auroc": 0.6458,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.3012,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.6396,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.3668,
+              "f1": 0.0245
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.8106,
+              "f1": 0.2713
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.5749,
+              "f1": 0.7937
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.5667,
+              "f1": 0.3574
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.3859,
+              "f1": 0.5588
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.469,
+              "f1": 0.1713
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6093,
+              "f1": 0.5653
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.6971,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8397,
+              "f1": 0.6709
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7371,
+              "f1": 0.6529
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.8935,
+              "f1": 0.1505
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.8214,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.6298,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 4,
+          "extra_budget_spent": 3212.0,
+          "budget_pct_of_full_cheap": 25.0,
+          "n_labeled": 3355,
+          "n_cheap": 2587,
+          "n_expensive": 768,
+          "macro_f1": 0.8925,
+          "auroc": 0.9517,
+          "accuracy": 0.9045,
+          "ece": 0.0418,
+          "biomarker_macro_auroc": 0.6708,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.3112,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.7254,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.4276,
+              "f1": 0.0205
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.8013,
+              "f1": 0.3246
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.6165,
+              "f1": 0.7912
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.5677,
+              "f1": 0.3041
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4848,
+              "f1": 0.5492
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.5444,
+              "f1": 0.2208
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6455,
+              "f1": 0.5747
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.9425,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8643,
+              "f1": 0.6644
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.8016,
+              "f1": 0.6022
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.933,
+              "f1": 0.3048
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.4738,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.563,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 5,
+          "extra_budget_spent": 4015.0,
+          "budget_pct_of_full_cheap": 31.2,
+          "n_labeled": 3762,
+          "n_cheap": 2895,
+          "n_expensive": 867,
+          "macro_f1": 0.8816,
+          "auroc": 0.9708,
+          "accuracy": 0.8947,
+          "ece": 0.1095,
+          "biomarker_macro_auroc": 0.6075,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.2961,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.2904,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.4416,
+              "f1": 0.061
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.8044,
+              "f1": 0.2907
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.472,
+              "f1": 0.7935
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.6086,
+              "f1": 0.2328
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4138,
+              "f1": 0.5536
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.4559,
+              "f1": 0.2032
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6283,
+              "f1": 0.5277
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.5739,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8441,
+              "f1": 0.6021
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7268,
+              "f1": 0.6249
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.9142,
+              "f1": 0.2556
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.5853,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.7459,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 6,
+          "extra_budget_spent": 4818.0,
+          "budget_pct_of_full_cheap": 37.5,
+          "n_labeled": 4561,
+          "n_cheap": 3693,
+          "n_expensive": 868,
+          "macro_f1": 0.8615,
+          "auroc": 0.9601,
+          "accuracy": 0.8738,
+          "ece": 0.0705,
+          "biomarker_macro_auroc": 0.6562,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.3137,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.654,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.3913,
+              "f1": 0.0271
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.8086,
+              "f1": 0.2629
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.6105,
+              "f1": 0.7903
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.5846,
+              "f1": 0.3997
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4413,
+              "f1": 0.5399
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.5705,
+              "f1": 0.2556
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6093,
+              "f1": 0.5455
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.8976,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8634,
+              "f1": 0.6768
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.72,
+              "f1": 0.6517
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.9116,
+              "f1": 0.2428
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.4634,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.6605,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 7,
+          "extra_budget_spent": 5621.0,
+          "budget_pct_of_full_cheap": 43.7,
+          "n_labeled": 5088,
+          "n_cheap": 4151,
+          "n_expensive": 937,
+          "macro_f1": 0.9125,
+          "auroc": 0.9705,
+          "accuracy": 0.9221,
+          "ece": 0.044,
+          "biomarker_macro_auroc": 0.6317,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.3133,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.674,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.4118,
+              "f1": 0.0222
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.7881,
+              "f1": 0.3034
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.6268,
+              "f1": 0.7933
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.5462,
+              "f1": 0.3737
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.5082,
+              "f1": 0.553
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.4916,
+              "f1": 0.2235
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6029,
+              "f1": 0.5708
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.877,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8515,
+              "f1": 0.6235
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.771,
+              "f1": 0.587
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.9346,
+              "f1": 0.3361
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.1846,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.5756,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "round": 8,
+          "extra_budget_spent": 6424.0,
+          "budget_pct_of_full_cheap": 49.9,
+          "n_labeled": 5327,
+          "n_cheap": 4249,
+          "n_expensive": 1078,
+          "macro_f1": 0.8762,
+          "auroc": 0.9683,
+          "accuracy": 0.8868,
+          "ece": 0.0337,
+          "biomarker_macro_auroc": 0.6497,
+          "biomarker_valid_count": 14,
+          "biomarker_macro_f1_present": 0.3084,
+          "per_biomarker": {
+            "Atrophy / thinning of retinal layers": {
+              "n_pos": 4,
+              "auroc": 0.8268,
+              "f1": 0.0
+            },
+            "Disruption of EZ": {
+              "n_pos": 57,
+              "auroc": 0.4303,
+              "f1": 0.0267
+            },
+            "DRIL": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "IR hemorrhages": {
+              "n_pos": 130,
+              "auroc": 0.8471,
+              "f1": 0.25
+            },
+            "IR HRF": {
+              "n_pos": 1418,
+              "auroc": 0.6558,
+              "f1": 0.7935
+            },
+            "Partially attached vitreous face": {
+              "n_pos": 874,
+              "auroc": 0.5783,
+              "f1": 0.4281
+            },
+            "Fully attached vitreous face": {
+              "n_pos": 880,
+              "auroc": 0.4224,
+              "f1": 0.5165
+            },
+            "Preretinal tissue/hemorrhage": {
+              "n_pos": 255,
+              "auroc": 0.1637,
+              "f1": 0.0532
+            },
+            "Vitreous debris": {
+              "n_pos": 785,
+              "auroc": 0.6562,
+              "f1": 0.565
+            },
+            "VMT": {
+              "n_pos": 4,
+              "auroc": 0.7622,
+              "f1": 0.0
+            },
+            "DRT/ME": {
+              "n_pos": 583,
+              "auroc": 0.8438,
+              "f1": 0.6829
+            },
+            "Fluid (IRF)": {
+              "n_pos": 751,
+              "auroc": 0.7453,
+              "f1": 0.6231
+            },
+            "Fluid (SRF)": {
+              "n_pos": 64,
+              "auroc": 0.9436,
+              "f1": 0.3781
+            },
+            "Disruption of RPE": {
+              "n_pos": 0,
+              "auroc": null,
+              "f1": 0.0
+            },
+            "PED (serous)": {
+              "n_pos": 10,
+              "auroc": 0.7669,
+              "f1": 0.0
+            },
+            "SHRM": {
+              "n_pos": 86,
+              "auroc": 0.4537,
+              "f1": 0.0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "elapsed_seconds": 2653.17
+}

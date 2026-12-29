@@ -1,0 +1,10 @@
+kaggle.json
+access_token
+data_cache/
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+outputs/*
+!outputs/*.json
+!outputs/*.png

@@ -1,0 +1,16 @@
+{
+  "id": "harshtruth/mm-multi-granularity-al-eda",
+  "title": "MM Multi-Granularity AL EDA",
+  "code_file": "run_eda.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

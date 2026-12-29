@@ -1,0 +1,1460 @@
+{
+  "version": "v5",
+  "generated_at_utc": "2026-12-28T05:08:40.466398+00:00",
+  "seed": 42,
+  "output_dir": "/kaggle/working",
+  "olives": {
+    "dataset": "gOLIVES/OLIVES_Dataset",
+    "hf_size_summary": {
+      "dataset": {
+        "dataset": "gOLIVES/OLIVES_Dataset",
+        "num_bytes_original_files": 30985289148,
+        "num_bytes_parquet_files": 30985289148,
+        "num_bytes_memory": 35350187561,
+        "num_rows": 161515,
+        "estimated_num_rows": null
+      },
+      "configs": [
+        {
+          "dataset": "gOLIVES/OLIVES_Dataset",
+          "config": "biomarker_detection",
+          "num_bytes_original_files": 15923453393,
+          "num_bytes_parquet_files": 15923453393,
+          "num_bytes_memory": 18158875589,
+          "num_rows": 82693,
+          "num_columns": 11,
+          "estimated_num_rows": null
+        },
+        {
+          "dataset": "gOLIVES/OLIVES_Dataset",
+          "config": "disease_classification",
+          "num_bytes_original_files": 15061835755,
+          "num_bytes_parquet_files": 15061835755,
+          "num_bytes_memory": 17191311972,
+          "num_rows": 78822,
+          "num_columns": 23,
+          "estimated_num_rows": null
+        }
+      ],
+      "splits": [
+        {
+          "dataset": "gOLIVES/OLIVES_Dataset",
+          "config": "biomarker_detection",
+          "split": "train",
+          "num_bytes_parquet_files": 15059099229,
+          "num_bytes_memory": 17190600303,
+          "num_rows": 78822,
+          "num_columns": 11,
+          "estimated_num_rows": null
+        },
+        {
+          "dataset": "gOLIVES/OLIVES_Dataset",
+          "config": "biomarker_detection",
+          "split": "test",
+          "num_bytes_parquet_files": 864354164,
+          "num_bytes_memory": 968275286,
+          "num_rows": 3871,
+          "num_columns": 11,
+          "estimated_num_rows": null
+        },
+        {
+          "dataset": "gOLIVES/OLIVES_Dataset",
+          "config": "disease_classification",
+          "split": "train",
+          "num_bytes_parquet_files": 15061835755,
+          "num_bytes_memory": 17191311972,
+          "num_rows": 78822,
+          "num_columns": 23,
+          "estimated_num_rows": null
+        }
+      ]
+    },
+    "total_parquet_shards": 66,
+    "modality_audit": {
+      "has_oct_bscan_images_on_hf": true,
+      "has_near_ir_fundus_on_hf": false,
+      "note": "gOLIVES/OLIVES_Dataset on Hugging Face hosts OCT B-scans (`Image`) only; the 1,268 paired Near-IR Fundus images are NOT present in the HF parquet configs and must be obtained from Zenodo (10.5281/zenodo.7105232) or GitHub (olivesgatech/OLIVES_Dataset)."
+    },
+    "known_dataset_notes": [
+      "Patient ID #79 has missing BCVA and CST on most visits except first/last.",
+      "Patient ID #61 has identical duplicate scans across W8 and W12 \u2014 patient-level grouping prevents leakage.",
+      "Only `disease_classification` config includes all 16 binary biomarkers + Disease Label; `biomarker_detection` (VIP Cup 2023) includes only 6 biomarkers (B1..B6) and no Disease Label."
+    ],
+    "configs": {
+      "disease_classification": {
+        "first_rows_train": {
+          "features": [
+            "Image",
+            "Scan (n/49)",
+            "Atrophy / thinning of retinal layers",
+            "Disruption of EZ",
+            "DRIL",
+            "IR hemorrhages",
+            "IR HRF",
+            "Partially attached vitreous face",
+            "Fully attached vitreous face",
+            "Preretinal tissue/hemorrhage",
+            "Vitreous debris",
+            "VMT",
+            "DRT/ME",
+            "Fluid (IRF)",
+            "Fluid (SRF)",
+            "Disruption of RPE",
+            "PED (serous)",
+            "SHRM",
+            "Eye_ID",
+            "BCVA",
+            "CST",
+            "Patient_ID",
+            "Disease Label"
+          ],
+          "row0": {
+            "Image": {
+              "type": "image",
+              "width": 504,
+              "height": 496
+            },
+            "Scan (n/49)": 1.0,
+            "Atrophy / thinning of retinal layers": 0.0,
+            "Disruption of EZ": 0.0,
+            "DRIL": 0.0,
+            "IR hemorrhages": 0.0,
+            "IR HRF": 1.0,
+            "Partially attached vitreous face": 0.0,
+            "Fully attached vitreous face": 1.0,
+            "Preretinal tissue/hemorrhage": 0.0,
+            "Vitreous debris": 1.0,
+            "VMT": 0.0,
+            "DRT/ME": 0.0,
+            "Fluid (IRF)": 1.0,
+            "Fluid (SRF)": 0.0,
+            "Disruption of RPE": 0.0,
+            "PED (serous)": 0.0,
+            "SHRM": 0.0,
+            "Eye_ID": 58.0,
+            "BCVA": 97.0,
+            "CST": 275.0,
+            "Patient_ID": 58,
+            "Disease Label": 0.0
+          }
+        },
+        "parquet_read_meta": {
+          "reader": "duckdb_httpfs",
+          "schema_columns": {
+            "Image": "STRUCT(bytes BLOB, path VARCHAR)",
+            "Scan (n/49)": "DOUBLE",
+            "Atrophy / thinning of retinal layers": "DOUBLE",
+            "Disruption of EZ": "DOUBLE",
+            "DRIL": "DOUBLE",
+            "IR hemorrhages": "DOUBLE",
+            "IR HRF": "DOUBLE",
+            "Partially attached vitreous face": "DOUBLE",
+            "Fully attached vitreous face": "DOUBLE",
+            "Preretinal tissue/hemorrhage": "DOUBLE",
+            "Vitreous debris": "DOUBLE",
+            "VMT": "DOUBLE",
+            "DRT/ME": "DOUBLE",
+            "Fluid (IRF)": "DOUBLE",
+            "Fluid (SRF)": "DOUBLE",
+            "Disruption of RPE": "DOUBLE",
+            "PED (serous)": "DOUBLE",
+            "SHRM": "DOUBLE",
+            "Eye_ID": "DOUBLE",
+            "BCVA": "DOUBLE",
+            "CST": "DOUBLE",
+            "Patient_ID": "BIGINT",
+            "Disease Label": "DOUBLE"
+          },
+          "image_or_binary_columns": [
+            "Image"
+          ],
+          "shards_total": 32,
+          "rows_read": 78822,
+          "elapsed_seconds": 111.06,
+          "errors": []
+        },
+        "hf_server_statistics_sample_rows": 24636,
+        "dataframe_summary": {
+          "num_rows": 78822,
+          "num_columns": 22,
+          "columns": [
+            "Scan (n/49)",
+            "Atrophy / thinning of retinal layers",
+            "Disruption of EZ",
+            "DRIL",
+            "IR hemorrhages",
+            "IR HRF",
+            "Partially attached vitreous face",
+            "Fully attached vitreous face",
+            "Preretinal tissue/hemorrhage",
+            "Vitreous debris",
+            "VMT",
+            "DRT/ME",
+            "Fluid (IRF)",
+            "Fluid (SRF)",
+            "Disruption of RPE",
+            "PED (serous)",
+            "SHRM",
+            "Eye_ID",
+            "BCVA",
+            "CST",
+            "Patient_ID",
+            "Disease Label"
+          ],
+          "missing_values": {
+            "Scan (n/49)": {
+              "count": 61329,
+              "pct": 77.81
+            },
+            "Atrophy / thinning of retinal layers": {
+              "count": 61329,
+              "pct": 77.81
+            },
+            "Disruption of EZ": {
+              "count": 61329,
+              "pct": 77.81
+            },
+            "DRIL": {
+              "count": 61329,
+              "pct": 77.81
+            },
+            "IR hemorrhages": {
+              "count": 61329,
+              "pct": 77.81
+            },
+            "IR HRF": {
+              "count": 61329,
+              "pct": 77.81
+            },
+            "Partially attached vitreous face": {
+              "count": 61341,
+              "pct": 77.82
+            },
+            "Fully attached vitreous face": {
+              "count": 61335,
+              "pct": 77.81
+            },
+            "Preretinal tissue/hemorrhage": {
+              "count": 61333,
+              "pct": 77.81
+            },
+            "Vitreous debris": {
+              "count": 61345,
+              "pct": 77.83
+            },
+            "VMT": {
+              "count": 61329,
+              "pct": 77.81
+            },
+            "DRT/ME": {
+              "count": 61329,
+              "pct": 77.81
+            },
+            "Fluid (IRF)": {
+              "count": 61329,
+              "pct": 77.81
+            },
+            "Fluid (SRF)": {
+              "count": 61329,
+              "pct": 77.81
+            },
+            "Disruption of RPE": {
+              "count": 61329,
+              "pct": 77.81
+            },
+            "PED (serous)": {
+              "count": 61329,
+              "pct": 77.81
+            },
+            "SHRM": {
+              "count": 61329,
+              "pct": 77.81
+            },
+            "Eye_ID": {
+              "count": 637,
+              "pct": 0.81
+            },
+            "BCVA": {
+              "count": 637,
+              "pct": 0.81
+            },
+            "CST": {
+              "count": 637,
+              "pct": 0.81
+            },
+            "Patient_ID": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "Disease Label": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "column_stats": {
+            "Scan (n/49)": {
+              "dtype": "float64",
+              "nunique": 49,
+              "min": 1.0,
+              "max": 49.0,
+              "mean": 25.0,
+              "std": 14.1425,
+              "median": 25.0
+            },
+            "Atrophy / thinning of retinal layers": {
+              "dtype": "float64",
+              "nunique": 2,
+              "min": 0.0,
+              "max": 1.0,
+              "mean": 0.018,
+              "std": 0.1328,
+              "median": 0.0,
+              "value_counts": {
+                "0.0": 17179,
+                "1.0": 314
+              }
+            },
+            "Disruption of EZ": {
+              "dtype": "float64",
+              "nunique": 2,
+              "min": 0.0,
+              "max": 1.0,
+              "mean": 0.0587,
+              "std": 0.235,
+              "median": 0.0,
+              "value_counts": {
+                "0.0": 16467,
+                "1.0": 1026
+              }
+            },
+            "DRIL": {
+              "dtype": "float64",
+              "nunique": 2,
+              "min": 0.0,
+              "max": 1.0,
+              "mean": 0.0037,
+              "std": 0.0604,
+              "median": 0.0,
+              "value_counts": {
+                "0.0": 17429,
+                "1.0": 64
+              }
+            },
+            "IR hemorrhages": {
+              "dtype": "float64",
+              "nunique": 2,
+              "min": 0.0,
+              "max": 1.0,
+              "mean": 0.041,
+              "std": 0.1984,
+              "median": 0.0,
+              "value_counts": {
+                "0.0": 16775,
+                "1.0": 718
+              }
+            },
+            "IR HRF": {
+              "dtype": "float64",
+              "nunique": 2,
+              "min": 0.0,
+              "max": 1.0,
+              "mean": 0.6721,
+              "std": 0.4695,
+              "median": 1.0,
+              "value_counts": {
+                "0.0": 5736,
+                "1.0": 11757
+              }
+            },
+            "Partially attached vitreous face": {
+              "dtype": "float64",
+              "nunique": 2,
+              "min": 0.0,
+              "max": 1.0,
+              "mean": 0.3167,
+              "std": 0.4652,
+              "median": 0.0,
+              "value_counts": {
+                "0.0": 11945,
+                "1.0": 5536
+              }
+            },
+            "Fully attached vitreous face": {
+              "dtype": "float64",
+              "nunique": 2,
+              "min": 0.0,
+              "max": 1.0,
+              "mean": 0.5504,
+              "std": 0.4975,
+              "median": 1.0,
+              "value_counts": {
+                "0.0": 7863,
+                "1.0": 9624
+              }
+            },
+            "Preretinal tissue/hemorrhage": {
+              "dtype": "float64",
+              "nunique": 2,
+              "min": 0.0,
+              "max": 1.0,
+              "mean": 0.0839,
+              "std": 0.2773,
+              "median": 0.0,
+              "value_counts": {
+                "0.0": 16021,
+                "1.0": 1468
+              }
+            },
+            "Vitreous debris": {
+              "dtype": "float64",
+              "nunique": 2,
+              "min": 0.0,
+              "max": 1.0,
+              "mean": 0.3066,
+              "std": 0.4611,
+              "median": 0.0,
+              "value_counts": {
+                "0.0": 12119,
+                "1.0": 5358
+              }
+            },
+            "VMT": {
+              "dtype": "float64",
+              "nunique": 2,
+              "min": 0.0,
+              "max": 1.0,
+              "mean": 0.0007,
+              "std": 0.0273,
+              "median": 0.0,
+              "value_counts": {
+                "0.0": 17480,
+                "1.0": 13
+              }
+            },
+            "DRT/ME": {
+              "dtype": "float64",
+              "nunique": 2,
+              "min": 0.0,
+              "max": 1.0,
+              "mean": 0.3066,
+              "std": 0.4611,
+              "median": 0.0,
+              "value_counts": {
+                "0.0": 12130,
+                "1.0": 5363
+              }
+            },
+            "Fluid (IRF)": {
+              "dtype": "float64",
+              "nunique": 2,
+              "min": 0.0,
+              "max": 1.0,
+              "mean": 0.4227,
+              "std": 0.494,
+              "median": 0.0,
+              "value_counts": {
+                "0.0": 10098,
+                "1.0": 7395
+              }
+            },
+            "Fluid (SRF)": {
+              "dtype": "float64",
+              "nunique": 2,
+              "min": 0.0,
+              "max": 1.0,
+              "mean": 0.0242,
+              "std": 0.1538,
+              "median": 0.0,
+              "value_counts": {
+                "0.0": 17069,
+                "1.0": 424
+              }
+            },
+            "Disruption of RPE": {
+              "dtype": "float64",
+              "nunique": 2,
+              "min": 0.0,
+              "max": 1.0,
+              "mean": 0.001,
+              "std": 0.0321,
+              "median": 0.0,
+              "value_counts": {
+                "0.0": 17475,
+                "1.0": 18
+              }
+            },
+            "PED (serous)": {
+              "dtype": "float64",
+              "nunique": 2,
+              "min": 0.0,
+              "max": 1.0,
+              "mean": 0.0006,
+              "std": 0.0239,
+              "median": 0.0,
+              "value_counts": {
+                "0.0": 17483,
+                "1.0": 10
+              }
+            },
+            "SHRM": {
+              "dtype": "float64",
+              "nunique": 2,
+              "min": 0.0,
+              "max": 1.0,
+              "mean": 0.0081,
+              "std": 0.0894,
+              "median": 0.0,
+              "value_counts": {
+                "0.0": 17352,
+                "1.0": 141
+              }
+            },
+            "Eye_ID": {
+              "dtype": "float64",
+              "nunique": 96,
+              "min": 1.0,
+              "max": 96.0,
+              "mean": 51.6479,
+              "std": 26.6941,
+              "median": 53.0
+            },
+            "BCVA": {
+              "dtype": "float64",
+              "nunique": 60,
+              "min": 27.0,
+              "max": 100.0,
+              "mean": 79.9246,
+              "std": 10.7763,
+              "median": 82.0
+            },
+            "CST": {
+              "dtype": "float64",
+              "nunique": 303,
+              "min": 151.0,
+              "max": 723.0,
+              "mean": 302.5935,
+              "std": 84.4277,
+              "median": 273.0
+            },
+            "Patient_ID": {
+              "dtype": "int64",
+              "nunique": 87,
+              "min": 57.0,
+              "max": 256.0,
+              "mean": 155.0882,
+              "std": 75.3138,
+              "median": 203.0
+            },
+            "Disease Label": {
+              "dtype": "float64",
+              "nunique": 2,
+              "min": 0.0,
+              "max": 1.0,
+              "mean": 0.5319,
+              "std": 0.499,
+              "median": 1.0,
+              "value_counts": {
+                "0.0": 36894,
+                "1.0": 41928
+              }
+            }
+          }
+        },
+        "original_hf_split_counts": {
+          "train": 78822
+        },
+        "detected_roles": {
+          "patient_id_col": "Patient_ID",
+          "eye_id_col": "Eye_ID",
+          "disease_label_col": "Disease Label",
+          "biomarker_cols": [
+            "Atrophy / thinning of retinal layers",
+            "Disruption of EZ",
+            "DRIL",
+            "IR hemorrhages",
+            "IR HRF",
+            "Partially attached vitreous face",
+            "Fully attached vitreous face",
+            "Preretinal tissue/hemorrhage",
+            "Vitreous debris",
+            "VMT",
+            "DRT/ME",
+            "Fluid (IRF)",
+            "Fluid (SRF)",
+            "Disruption of RPE",
+            "PED (serous)",
+            "SHRM"
+          ],
+          "num_biomarkers": 16
+        },
+        "unique_patients": 87,
+        "samples_per_patient": {
+          "min": 98,
+          "median": 931.0,
+          "max": 2205
+        },
+        "unique_patient_eyes": 96,
+        "biomarker_stats": {
+          "Atrophy / thinning of retinal layers": {
+            "valid": 17493,
+            "missing": 61329,
+            "positive": 314,
+            "positive_pct": 1.8
+          },
+          "Disruption of EZ": {
+            "valid": 17493,
+            "missing": 61329,
+            "positive": 1026,
+            "positive_pct": 5.87
+          },
+          "DRIL": {
+            "valid": 17493,
+            "missing": 61329,
+            "positive": 64,
+            "positive_pct": 0.37
+          },
+          "IR hemorrhages": {
+            "valid": 17493,
+            "missing": 61329,
+            "positive": 718,
+            "positive_pct": 4.1
+          },
+          "IR HRF": {
+            "valid": 17493,
+            "missing": 61329,
+            "positive": 11757,
+            "positive_pct": 67.21
+          },
+          "Partially attached vitreous face": {
+            "valid": 17481,
+            "missing": 61341,
+            "positive": 5536,
+            "positive_pct": 31.67
+          },
+          "Fully attached vitreous face": {
+            "valid": 17487,
+            "missing": 61335,
+            "positive": 9624,
+            "positive_pct": 55.04
+          },
+          "Preretinal tissue/hemorrhage": {
+            "valid": 17489,
+            "missing": 61333,
+            "positive": 1468,
+            "positive_pct": 8.39
+          },
+          "Vitreous debris": {
+            "valid": 17477,
+            "missing": 61345,
+            "positive": 5358,
+            "positive_pct": 30.66
+          },
+          "VMT": {
+            "valid": 17493,
+            "missing": 61329,
+            "positive": 13,
+            "positive_pct": 0.07
+          },
+          "DRT/ME": {
+            "valid": 17493,
+            "missing": 61329,
+            "positive": 5363,
+            "positive_pct": 30.66
+          },
+          "Fluid (IRF)": {
+            "valid": 17493,
+            "missing": 61329,
+            "positive": 7395,
+            "positive_pct": 42.27
+          },
+          "Fluid (SRF)": {
+            "valid": 17493,
+            "missing": 61329,
+            "positive": 424,
+            "positive_pct": 2.42
+          },
+          "Disruption of RPE": {
+            "valid": 17493,
+            "missing": 61329,
+            "positive": 18,
+            "positive_pct": 0.1
+          },
+          "PED (serous)": {
+            "valid": 17493,
+            "missing": 61329,
+            "positive": 10,
+            "positive_pct": 0.06
+          },
+          "SHRM": {
+            "valid": 17493,
+            "missing": 61329,
+            "positive": 141,
+            "positive_pct": 0.81
+          }
+        },
+        "rows_with_all_biomarkers": 17469,
+        "rows_with_all_biomarkers_pct": 22.16,
+        "patient_safe_split_70_15_15": {
+          "strategy": "StratifiedGroupKFold_2stage_20_17",
+          "seed": 42,
+          "missing_group_rows_synthesized": 0,
+          "leakage_check": {
+            "train_val_overlap": 0,
+            "train_test_overlap": 0,
+            "val_test_overlap": 0,
+            "zero_leakage_verified": true
+          },
+          "splits": {
+            "train": {
+              "num_samples": 58211,
+              "sample_pct": 73.85,
+              "num_patients": 63,
+              "class_distribution": {
+                "0.0": 24941,
+                "1.0": 33270
+              }
+            },
+            "val": {
+              "num_samples": 10912,
+              "sample_pct": 13.84,
+              "num_patients": 12,
+              "class_distribution": {
+                "0.0": 5047,
+                "1.0": 5865
+              }
+            },
+            "test": {
+              "num_samples": 9699,
+              "sample_pct": 12.3,
+              "num_patients": 12,
+              "class_distribution": {
+                "0.0": 6906,
+                "1.0": 2793
+              }
+            }
+          }
+        }
+      },
+      "biomarker_detection": {
+        "first_rows_train": {
+          "features": [
+            "Image",
+            "B1",
+            "B2",
+            "B3",
+            "B4",
+            "B5",
+            "B6",
+            "BCVA",
+            "CST",
+            "Eye_ID",
+            "Patient_ID"
+          ],
+          "row0": {
+            "Image": {
+              "type": "image",
+              "width": 504,
+              "height": 496
+            },
+            "B1": 1.0,
+            "B2": 0.0,
+            "B3": 1.0,
+            "B4": 1.0,
+            "B5": 0.0,
+            "B6": 1.0,
+            "BCVA": 82.0,
+            "CST": 326.0,
+            "Eye_ID": 18.0,
+            "Patient_ID": 247.0
+          }
+        },
+        "first_rows_test": {
+          "features": [
+            "Image",
+            "B1",
+            "B2",
+            "B3",
+            "B4",
+            "B5",
+            "B6",
+            "BCVA",
+            "CST",
+            "Eye_ID",
+            "Patient_ID"
+          ],
+          "row0": {
+            "Image": {
+              "type": "image",
+              "width": 504,
+              "height": 496
+            },
+            "B1": 0.0,
+            "B2": 0.0,
+            "B3": 1.0,
+            "B4": 1.0,
+            "B5": 0.0,
+            "B6": 0.0,
+            "BCVA": 86.0,
+            "CST": 277.0,
+            "Eye_ID": null,
+            "Patient_ID": null
+          }
+        },
+        "parquet_read_meta": {
+          "reader": "duckdb_httpfs",
+          "schema_columns": {
+            "Image": "STRUCT(bytes BLOB, path VARCHAR)",
+            "B1": "DOUBLE",
+            "B2": "DOUBLE",
+            "B3": "DOUBLE",
+            "B4": "DOUBLE",
+            "B5": "DOUBLE",
+            "B6": "DOUBLE",
+            "BCVA": "DOUBLE",
+            "CST": "DOUBLE",
+            "Eye_ID": "DOUBLE",
+            "Patient_ID": "DOUBLE"
+          },
+          "image_or_binary_columns": [
+            "Image"
+          ],
+          "shards_total": 34,
+          "rows_read": 82693,
+          "elapsed_seconds": 50.99,
+          "errors": []
+        },
+        "hf_server_statistics_sample_rows": 24636,
+        "dataframe_summary": {
+          "num_rows": 82693,
+          "num_columns": 10,
+          "columns": [
+            "B1",
+            "B2",
+            "B3",
+            "B4",
+            "B5",
+            "B6",
+            "BCVA",
+            "CST",
+            "Eye_ID",
+            "Patient_ID"
+          ],
+          "missing_values": {
+            "B1": {
+              "count": 61231,
+              "pct": 74.05
+            },
+            "B2": {
+              "count": 61231,
+              "pct": 74.05
+            },
+            "B3": {
+              "count": 61231,
+              "pct": 74.05
+            },
+            "B4": {
+              "count": 61231,
+              "pct": 74.05
+            },
+            "B5": {
+              "count": 61231,
+              "pct": 74.05
+            },
+            "B6": {
+              "count": 61231,
+              "pct": 74.05
+            },
+            "BCVA": {
+              "count": 686,
+              "pct": 0.83
+            },
+            "CST": {
+              "count": 686,
+              "pct": 0.83
+            },
+            "Eye_ID": {
+              "count": 4508,
+              "pct": 5.45
+            },
+            "Patient_ID": {
+              "count": 3871,
+              "pct": 4.68
+            }
+          },
+          "column_stats": {
+            "B1": {
+              "dtype": "float64",
+              "nunique": 2,
+              "min": 0.0,
+              "max": 1.0,
+              "mean": 0.6054,
+              "std": 0.4888,
+              "median": 1.0,
+              "value_counts": {
+                "0.0": 8468,
+                "1.0": 12994
+              }
+            },
+            "B2": {
+              "dtype": "float64",
+              "nunique": 2,
+              "min": 0.0,
+              "max": 1.0,
+              "mean": 0.3178,
+              "std": 0.4656,
+              "median": 0.0,
+              "value_counts": {
+                "0.0": 14641,
+                "1.0": 6821
+              }
+            },
+            "B3": {
+              "dtype": "float64",
+              "nunique": 2,
+              "min": 0.0,
+              "max": 1.0,
+              "mean": 0.5421,
+              "std": 0.4982,
+              "median": 1.0,
+              "value_counts": {
+                "0.0": 9828,
+                "1.0": 11634
+              }
+            },
+            "B4": {
+              "dtype": "float64",
+              "nunique": 2,
+              "min": 0.0,
+              "max": 1.0,
+              "mean": 0.2865,
+              "std": 0.4521,
+              "median": 0.0,
+              "value_counts": {
+                "0.0": 15313,
+                "1.0": 6149
+              }
+            },
+            "B5": {
+              "dtype": "float64",
+              "nunique": 2,
+              "min": 0.0,
+              "max": 1.0,
+              "mean": 0.2565,
+              "std": 0.4367,
+              "median": 0.0,
+              "value_counts": {
+                "0.0": 15956,
+                "1.0": 5506
+              }
+            },
+            "B6": {
+              "dtype": "float64",
+              "nunique": 2,
+              "min": 0.0,
+              "max": 1.0,
+              "mean": 0.3645,
+              "std": 0.4813,
+              "median": 0.0,
+              "value_counts": {
+                "0.0": 13639,
+                "1.0": 7823
+              }
+            },
+            "BCVA": {
+              "dtype": "float64",
+              "nunique": 60,
+              "min": 27.0,
+              "max": 100.0,
+              "mean": 79.9711,
+              "std": 10.4016,
+              "median": 82.0
+            },
+            "CST": {
+              "dtype": "float64",
+              "nunique": 320,
+              "min": 151.0,
+              "max": 723.0,
+              "mean": 301.9845,
+              "std": 79.6402,
+              "median": 275.0
+            },
+            "Eye_ID": {
+              "dtype": "float64",
+              "nunique": 96,
+              "min": 1.0,
+              "max": 96.0,
+              "mean": 47.8368,
+              "std": 27.4254,
+              "median": 47.0
+            },
+            "Patient_ID": {
+              "dtype": "float64",
+              "nunique": 87,
+              "min": 57.0,
+              "max": 256.0,
+              "mean": 163.9474,
+              "std": 75.8616,
+              "median": 207.0
+            }
+          }
+        },
+        "original_hf_split_counts": {
+          "train": 78822,
+          "test": 3871
+        },
+        "detected_roles": {
+          "patient_id_col": "Patient_ID",
+          "eye_id_col": "Eye_ID",
+          "disease_label_col": null,
+          "biomarker_cols": [
+            "B1",
+            "B2",
+            "B3",
+            "B4",
+            "B5",
+            "B6"
+          ],
+          "num_biomarkers": 6
+        },
+        "unique_patients": 87,
+        "samples_per_patient": {
+          "min": 147,
+          "median": 882.0,
+          "max": 2254
+        },
+        "unique_patient_eyes": 96,
+        "biomarker_stats": {
+          "B1": {
+            "valid": 21462,
+            "missing": 61231,
+            "positive": 12994,
+            "positive_pct": 60.54
+          },
+          "B2": {
+            "valid": 21462,
+            "missing": 61231,
+            "positive": 6821,
+            "positive_pct": 31.78
+          },
+          "B3": {
+            "valid": 21462,
+            "missing": 61231,
+            "positive": 11634,
+            "positive_pct": 54.21
+          },
+          "B4": {
+            "valid": 21462,
+            "missing": 61231,
+            "positive": 6149,
+            "positive_pct": 28.65
+          },
+          "B5": {
+            "valid": 21462,
+            "missing": 61231,
+            "positive": 5506,
+            "positive_pct": 25.65
+          },
+          "B6": {
+            "valid": 21462,
+            "missing": 61231,
+            "positive": 7823,
+            "positive_pct": 36.45
+          }
+        },
+        "rows_with_all_biomarkers": 21462,
+        "rows_with_all_biomarkers_pct": 25.95,
+        "patient_safe_split_70_15_15": {
+          "strategy": "StratifiedGroupKFold_2stage_20_17",
+          "seed": 42,
+          "missing_group_rows_synthesized": 3871,
+          "leakage_check": {
+            "train_val_overlap": 0,
+            "train_test_overlap": 0,
+            "val_test_overlap": 0,
+            "zero_leakage_verified": true
+          },
+          "splits": {
+            "train": {
+              "num_samples": 74162,
+              "sample_pct": 89.68,
+              "num_patients": 3158,
+              "class_distribution": {
+                "0": 55055,
+                "1": 4932,
+                "2": 5523,
+                "3": 3780,
+                "4": 4872
+              }
+            },
+            "val": {
+              "num_samples": 8213,
+              "sample_pct": 9.93,
+              "num_patients": 482,
+              "class_distribution": {
+                "0": 7022,
+                "1": 428,
+                "2": 350,
+                "3": 227,
+                "4": 186
+              }
+            },
+            "test": {
+              "num_samples": 318,
+              "sample_pct": 0.38,
+              "num_patients": 318,
+              "class_distribution": {
+                "0": 36,
+                "1": 156,
+                "2": 87,
+                "3": 32,
+                "4": 7
+              }
+            }
+          }
+        }
+      }
+    },
+    "split_manifests": [
+      "olives_disease_classification_splits.csv",
+      "olives_splits.csv",
+      "olives_biomarker_detection_splits.csv"
+    ],
+    "plots": [
+      "olives_overview.png"
+    ]
+  },
+  "gamma": {
+    "dataset": "ctmedtech/GAMMA",
+    "root_entries": [
+      {
+        "path": "data",
+        "type": "directory",
+        "size": 0
+      },
+      {
+        "path": "grading",
+        "type": "directory",
+        "size": 0
+      },
+      {
+        "path": "mask_DC",
+        "type": "directory",
+        "size": 0
+      },
+      {
+        "path": "mask_FD_mat_0.05h",
+        "type": "directory",
+        "size": 0
+      },
+      {
+        "path": "rm_images",
+        "type": "directory",
+        "size": 0
+      },
+      {
+        "path": ".gitattributes",
+        "type": "file",
+        "size": 32490
+      },
+      {
+        "path": "README.md",
+        "type": "file",
+        "size": 6133
+      },
+      {
+        "path": "fovea_localization_training_GT.xlsx",
+        "type": "file",
+        "size": 7727
+      }
+    ],
+    "hf_size_summary": {
+      "dataset": {
+        "dataset": "ctmedtech/GAMMA",
+        "num_bytes_original_files": null,
+        "num_bytes_parquet_files": 8416506,
+        "num_bytes_memory": 8148274,
+        "num_rows": 51957,
+        "estimated_num_rows": null
+      },
+      "configs": [
+        {
+          "dataset": "ctmedtech/GAMMA",
+          "config": "default",
+          "num_bytes_original_files": null,
+          "num_bytes_parquet_files": 8416506,
+          "num_bytes_memory": 8148274,
+          "num_rows": 51957,
+          "num_columns": 1,
+          "estimated_num_rows": null
+        }
+      ],
+      "splits": [
+        {
+          "dataset": "ctmedtech/GAMMA",
+          "config": "default",
+          "split": "train",
+          "num_bytes_parquet_files": 4247850,
+          "num_bytes_memory": 4112420,
+          "num_rows": 26157,
+          "num_columns": 1,
+          "estimated_num_rows": null
+        },
+        {
+          "dataset": "ctmedtech/GAMMA",
+          "config": "default",
+          "split": "validation",
+          "num_bytes_parquet_files": 10588,
+          "num_bytes_memory": 9613,
+          "num_rows": 100,
+          "num_columns": 1,
+          "estimated_num_rows": null
+        },
+        {
+          "dataset": "ctmedtech/GAMMA",
+          "config": "default",
+          "split": "test",
+          "num_bytes_parquet_files": 4158068,
+          "num_bytes_memory": 4026241,
+          "num_rows": 25700,
+          "num_columns": 1,
+          "estimated_num_rows": null
+        }
+      ]
+    },
+    "split_manifests": [
+      "gamma_splits.csv"
+    ],
+    "plots": [],
+    "kaggle_input_mirrors": [],
+    "subdir_inspection": {
+      "data/train": {
+        "count_sampled": 100,
+        "sample_paths": [
+          "data/train/0001.jpg",
+          "data/train/0002.jpg",
+          "data/train/0003.jpg",
+          "data/train/0004.jpg",
+          "data/train/0005.jpg",
+          "data/train/0006.jpg",
+          "data/train/0007.jpg",
+          "data/train/0008.jpg",
+          "data/train/0009.jpg",
+          "data/train/0010.jpg"
+        ]
+      },
+      "data/val": {
+        "count_sampled": 100,
+        "sample_paths": [
+          "data/val/0101.jpg",
+          "data/val/0102.jpg",
+          "data/val/0103.jpg",
+          "data/val/0104.jpg",
+          "data/val/0105.jpg",
+          "data/val/0106.jpg",
+          "data/val/0107.jpg",
+          "data/val/0108.jpg",
+          "data/val/0109.jpg",
+          "data/val/0110.jpg"
+        ]
+      },
+      "grading/Glaucoma_grading/training": {
+        "count_sampled": 2,
+        "sample_paths": [
+          "grading/Glaucoma_grading/training/multi-modality_images",
+          "grading/Glaucoma_grading/training/glaucoma_grading_training_GT.xlsx"
+        ]
+      },
+      "grading/Glaucoma_grading/testing": {
+        "count_sampled": 1,
+        "sample_paths": [
+          "grading/Glaucoma_grading/testing/multi-modality_images"
+        ]
+      },
+      "mask_DC": {
+        "count_sampled": 1,
+        "sample_paths": [
+          "mask_DC/train"
+        ]
+      }
+    },
+    "metadata_files_found": [
+      "fovea_localization_training_GT.xlsx",
+      "grading/Glaucoma_grading/training/glaucoma_grading_training_GT.xlsx"
+    ],
+    "metadata_tables_summary": {
+      "fovea_localization_training_GT.xlsx": {
+        "num_rows": 100,
+        "num_columns": 3,
+        "columns": [
+          "data",
+          "Fovea_X",
+          "Fovea_Y"
+        ],
+        "missing_values": {
+          "data": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "Fovea_X": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "Fovea_Y": {
+            "count": 0,
+            "pct": 0.0
+          }
+        },
+        "column_stats": {
+          "data": {
+            "dtype": "int64",
+            "nunique": 100,
+            "min": 1.0,
+            "max": 100.0,
+            "mean": 50.5,
+            "std": 29.0115,
+            "median": 50.5
+          },
+          "Fovea_X": {
+            "dtype": "float64",
+            "nunique": 100,
+            "min": 723.703975,
+            "max": 1794.567435,
+            "mean": 1460.5471,
+            "std": 198.2357,
+            "median": 1471.3088515
+          },
+          "Fovea_Y": {
+            "dtype": "float64",
+            "nunique": 100,
+            "min": 930.171897,
+            "max": 1212.532061,
+            "mean": 1061.1256,
+            "std": 47.1941,
+            "median": 1057.813032
+          }
+        }
+      },
+      "grading/Glaucoma_grading/training/glaucoma_grading_training_GT.xlsx": {
+        "num_rows": 100,
+        "num_columns": 4,
+        "columns": [
+          "data",
+          "non",
+          "early",
+          "mid_advanced"
+        ],
+        "missing_values": {
+          "data": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "non": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "early": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "mid_advanced": {
+            "count": 0,
+            "pct": 0.0
+          }
+        },
+        "column_stats": {
+          "data": {
+            "dtype": "int64",
+            "nunique": 100,
+            "min": 1.0,
+            "max": 100.0,
+            "mean": 50.5,
+            "std": 29.0115,
+            "median": 50.5
+          },
+          "non": {
+            "dtype": "int64",
+            "nunique": 2,
+            "min": 0.0,
+            "max": 1.0,
+            "mean": 0.5,
+            "std": 0.5025,
+            "median": 0.5,
+            "value_counts": {
+              "0": 50,
+              "1": 50
+            }
+          },
+          "early": {
+            "dtype": "int64",
+            "nunique": 2,
+            "min": 0.0,
+            "max": 1.0,
+            "mean": 0.26,
+            "std": 0.4408,
+            "median": 0.0,
+            "value_counts": {
+              "0": 74,
+              "1": 26
+            }
+          },
+          "mid_advanced": {
+            "dtype": "int64",
+            "nunique": 2,
+            "min": 0.0,
+            "max": 1.0,
+            "mean": 0.24,
+            "std": 0.4292,
+            "median": 0.0,
+            "value_counts": {
+              "0": 76,
+              "1": 24
+            }
+          }
+        }
+      }
+    },
+    "split_source": {
+      "file": "grading/Glaucoma_grading/training/glaucoma_grading_training_GT.xlsx",
+      "group_col": "data",
+      "stratify_col": null
+    },
+    "patient_safe_split_70_15_15": {
+      "strategy": "StratifiedGroupKFold_2stage_20_17",
+      "seed": 42,
+      "missing_group_rows_synthesized": 0,
+      "leakage_check": {
+        "train_val_overlap": 0,
+        "train_test_overlap": 0,
+        "val_test_overlap": 0,
+        "zero_leakage_verified": true
+      },
+      "splits": {
+        "train": {
+          "num_samples": 70,
+          "sample_pct": 70.0,
+          "num_patients": 70,
+          "class_distribution": {
+            "__ALL__": 70
+          }
+        },
+        "val": {
+          "num_samples": 15,
+          "sample_pct": 15.0,
+          "num_patients": 15,
+          "class_distribution": {
+            "__ALL__": 15
+          }
+        },
+        "test": {
+          "num_samples": 15,
+          "sample_pct": 15.0,
+          "num_patients": 15,
+          "class_distribution": {
+            "__ALL__": 15
+          }
+        }
+      }
+    }
+  },
+  "total_elapsed_seconds": 181.52
+}
