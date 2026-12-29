@@ -100,10 +100,14 @@ def main() -> None:
     olives_tex = build_table(
         summary["olives"],
         caption=(
-            r"OLIVES (\texttt{disease\_classification}, 17{,}469 all-16-biomarker rows, "
+            r"OLIVES (\texttt{disease\_classification}, 17{,}469 all-16-biomarker OCT B-scans, "
             r"63/12/12 patient-safe split; OCT+Clinical dual-branch, Near-IR Fundus pending Zenodo) "
             r"3-seed active learning results (mean $\pm$ std, seeds $\{42, 123, 2026\}$) at 50\% extra "
-            r"budget ($C_{\mathrm{cheap}}=1, C_{\mathrm{exp}}=5$). \texttt{ST-Unc.}~=~\texttt{single\_tier\_uncertainty}; "
+            r"budget ($C_{\mathrm{cheap}}=1, C_{\mathrm{exp}}=5$, simulated costs; seed cost excluded). "
+            r"Tier Mix ($c / e$) reports final cumulative labeled B-scans \emph{including} the 643 expensive "
+            r"seed rows (e.g., $6424.0/643.0$ = 643 seed + 6{,}424 queried cheap = 6{,}424 extra units; "
+            r"$0.0/1923.0$ = 643 seed + 1{,}280 queried expensive = 6{,}400 extra units). "
+            r"\texttt{ST-Unc.}~=~\texttt{single\_tier\_uncertainty}; "
             r"\texttt{CA-JSD}~=~\texttt{cost\_aware\_jsd}. Best mean per column is \textbf{bolded}."
         ),
         label="tab:olives_al",
@@ -117,7 +121,10 @@ def main() -> None:
         caption=(
             r"GAMMA (paired 2D Color Fundus + 3D OCT, 8 slices, U-Net-skip FiLM Disc/Cup decoder; "
             r"70/15/15 stratified split) 3-seed active learning results (mean $\pm$ std, "
-            r"seeds $\{42, 123, 2026\}$) at 50\% extra budget ($C_{\mathrm{cheap}}=1, C_{\mathrm{exp}}=5$). "
+            r"seeds $\{42, 123, 2026\}$) at 50\% extra budget ($C_{\mathrm{cheap}}=1, C_{\mathrm{exp}}=5$, "
+            r"simulated costs; seed cost excluded). Tier Mix ($c / e$) reports final cumulative labeled cases "
+            r"\emph{including} the 4 expensive seed cases (e.g., $35.0/4.0$ = 4 seed + 35 queried cheap = "
+            r"35 extra units; $0.0/11.0$ = 4 seed + 7 queried expensive = 35 extra units). "
             r"\texttt{ST-Unc.}~=~\texttt{single\_tier\_uncertainty}; \texttt{CA-JSD}~=~\texttt{cost\_aware\_jsd}. "
             r"Best mean per column is \textbf{bolded}."
         ),

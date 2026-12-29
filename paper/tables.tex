@@ -5,7 +5,7 @@
 \centering
 \small
 \setlength{\tabcolsep}{5.5pt}
-\caption{OLIVES (\texttt{disease\_classification}, 17{,}469 all-16-biomarker rows, 63/12/12 patient-safe split; OCT+Clinical dual-branch, Near-IR Fundus pending Zenodo) 3-seed active learning results (mean $\pm$ std, seeds $\{42, 123, 2026\}$) at 50\% extra budget ($C_{\mathrm{cheap}}=1, C_{\mathrm{exp}}=5$). \texttt{ST-Unc.}~=~\texttt{single\_tier\_uncertainty}; \texttt{CA-JSD}~=~\texttt{cost\_aware\_jsd}. Best mean per column is \textbf{bolded}.}
+\caption{OLIVES (\texttt{disease\_classification}, 17{,}469 all-16-biomarker OCT B-scans, 63/12/12 patient-safe split; OCT+Clinical dual-branch, Near-IR Fundus pending Zenodo) 3-seed active learning results (mean $\pm$ std, seeds $\{42, 123, 2026\}$) at 50\% extra budget ($C_{\mathrm{cheap}}=1, C_{\mathrm{exp}}=5$, simulated costs; seed cost excluded). Tier Mix ($c / e$) reports final cumulative labeled B-scans \emph{including} the 643 expensive seed rows (e.g., $6424.0/643.0$ = 643 seed + 6{,}424 queried cheap = 6{,}424 extra units; $0.0/1923.0$ = 643 seed + 1{,}280 queried expensive = 6{,}400 extra units). \texttt{ST-Unc.}~=~\texttt{single\_tier\_uncertainty}; \texttt{CA-JSD}~=~\texttt{cost\_aware\_jsd}. Best mean per column is \textbf{bolded}.}
 \label{tab:olives_al}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccccc}
@@ -29,7 +29,7 @@ Strategy / $\alpha$ & AUBC F1 $\uparrow$ & AUBC AUROC $\uparrow$ & Mean ECE $\do
 \centering
 \small
 \setlength{\tabcolsep}{5.5pt}
-\caption{GAMMA (paired 2D Color Fundus + 3D OCT, 8 slices, U-Net-skip FiLM Disc/Cup decoder; 70/15/15 stratified split) 3-seed active learning results (mean $\pm$ std, seeds $\{42, 123, 2026\}$) at 50\% extra budget ($C_{\mathrm{cheap}}=1, C_{\mathrm{exp}}=5$). \texttt{ST-Unc.}~=~\texttt{single\_tier\_uncertainty}; \texttt{CA-JSD}~=~\texttt{cost\_aware\_jsd}. Best mean per column is \textbf{bolded}.}
+\caption{GAMMA (paired 2D Color Fundus + 3D OCT, 8 slices, U-Net-skip FiLM Disc/Cup decoder; 70/15/15 stratified split) 3-seed active learning results (mean $\pm$ std, seeds $\{42, 123, 2026\}$) at 50\% extra budget ($C_{\mathrm{cheap}}=1, C_{\mathrm{exp}}=5$, simulated costs; seed cost excluded). Tier Mix ($c / e$) reports final cumulative labeled cases \emph{including} the 4 expensive seed cases (e.g., $35.0/4.0$ = 4 seed + 35 queried cheap = 35 extra units; $0.0/11.0$ = 4 seed + 7 queried expensive = 35 extra units). \texttt{ST-Unc.}~=~\texttt{single\_tier\_uncertainty}; \texttt{CA-JSD}~=~\texttt{cost\_aware\_jsd}. Best mean per column is \textbf{bolded}.}
 \label{tab:gamma_al}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccccc}
