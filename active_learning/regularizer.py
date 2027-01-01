@@ -1,10 +1,4 @@
-"""
-Cross-Modal Feature-Consistency Regularizer for Cheap-Only Batches.
-
-When dense supervision (biomarkers or segmentation masks) is absent for a sample
-(i.e. cheap global label only), aligning the shared projection embeddings z_F and z_O
-prevents representation drift across the two modality branches.
-"""
+"""Cross-modal feature-consistency regularizer applied to cheap-only batches."""
 
 from __future__ import annotations
 
@@ -14,12 +8,7 @@ import torch.nn.functional as F
 
 
 class CrossModalConsistencyLoss(nn.Module):
-    """
-    Combines:
-      1. Cosine alignment loss: 1 - cos(z_F, z_O)
-      2. Optional symmetric CLIP-style InfoNCE alignment (batch size >= 2)
-    Applied selectively to samples with cheap_only_mask == True.
-    """
+    """Cosine alignment plus symmetric InfoNCE (when cheap-only count >= 2) to prevent branch drift."""
 
     def __init__(self, temperature: float = 0.1, nce_weight: float = 0.5):
         super().__init__()

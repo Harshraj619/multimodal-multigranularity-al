@@ -1,19 +1,5 @@
 #!/usr/bin/env python3
-"""
-Fast, self-contained EDA & Patient-Safe Stratified Split Generator (v4) for:
-  1. OLIVES (gOLIVES/OLIVES_Dataset on Hugging Face)
-  2. GAMMA  (ctmedtech/GAMMA on Hugging Face, or attached Kaggle mirror in /kaggle/input)
-
-Key design choices for speed & reliability on Kaggle:
-  - Uses Hugging Face Datasets Server API (/size, /splits, /parquet, /first-rows, /statistics)
-    and HF Tree API (/api/datasets/.../tree/main) instead of slow files_metadata scans.
-  - Uses a strict timeout-bounded HTTP Range seekable file for PyArrow parquet reads,
-    reading ONLY non-image tabular columns (never hangs inside fsspec/HfFileSystem).
-  - Builds strict patient-level StratifiedGroupKFold 70/15/15 splits with explicit
-    zero-leakage assertions.
-  - Targets OLIVES `disease_classification` as the primary split (contains Disease Label,
-    BCVA, CST, Scan (n/49), Patient_ID, Eye_ID, and all 16 binary OCT biomarkers).
-"""
+"""EDA and patient-safe StratifiedGroupKFold split generator for OLIVES and GAMMA."""
 
 from __future__ import annotations
 
@@ -172,10 +158,7 @@ def hf_tree_list(repo_id: str, subdir: str = "", timeout: int = 20, max_items: i
 
 
 class HttpRangeFile(io.RawIOBase):
-    """
-    Minimal timeout-bounded seekable HTTP Range reader for PyArrow ParquetFile.
-    Avoids fsspec/HfFileSystem stalls and skips downloading image byte columns!
-    """
+    """Timeout-bounded HTTP Range reader so PyArrow can skip image byte columns."""
 
     def __init__(self, url: str, total_size: int, timeout: Tuple[int, int] = (10, 25)):
         self.url = url
@@ -252,10 +235,7 @@ def read_parquet_tabular_from_urls(
     max_workers: int = 8,
     max_seconds: int = 180,
 ) -> Tuple[pd.DataFrame, Dict[str, Any]]:
-    """
-    Use DuckDB C++ httpfs with native range-request coalescing to read ONLY
-    non-image tabular columns from remote Hugging Face parquet shards cleanly and fast.
-    """
+    """Read only non-image tabular columns from remote parquet shards via DuckDB httpfs."""
     t0 = time.monotonic()
     # Group by (config, split) so __hf_split__ is preserved cleanly
     by_split: Dict[str, List[str]] = {}
@@ -543,9 +523,7 @@ def make_gamma_plot(df: pd.DataFrame, grade_col: Optional[str], out_path: Path) 
 
 
 def process_olives(output_dir: Path) -> Dict[str, Any]:
-    print("\n" + "=" * 72, flush=True)
-    print(f"[OLIVES] Inspecting {OLIVES_REPO}", flush=True)
-    print("=" * 72, flush=True)
+    print(f"\n[OLIVES] Inspecting {OLIVES_REPO}", flush=True)
 
     size_info = hf_server_get("size", {"dataset": OLIVES_REPO}, timeout=20)
     parquet_info = hf_server_get("parquet", {"dataset": OLIVES_REPO}, timeout=20)
@@ -699,9 +677,7 @@ def process_olives(output_dir: Path) -> Dict[str, Any]:
 
 
 def process_gamma(output_dir: Path) -> Dict[str, Any]:
-    print("\n" + "=" * 72, flush=True)
-    print(f"[GAMMA] Inspecting {GAMMA_REPO}", flush=True)
-    print("=" * 72, flush=True)
+    print(f"\n[GAMMA] Inspecting {GAMMA_REPO}", flush=True)
 
     root_tree = hf_tree_list(GAMMA_REPO, "", max_items=100)
     size_info = hf_server_get("size", {"dataset": GAMMA_REPO}, timeout=15)

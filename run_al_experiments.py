@@ -1,15 +1,5 @@
 #!/usr/bin/env python3
-"""
-3-Seed Cost-Aware Multi-Granularity Active Learning Benchmark Runner.
-
-Compares:
-  1. random_cheap
-  2. random_exp
-  3. single_tier_uncertainty
-  4. cost_aware_jsd (proposed)
-
-Reports mean +/- std of AUBC (Macro-F1, AUROC) and ECE across seeds.
-"""
+"""3-seed active learning benchmark runner (random, single-tier uncertainty, cost_aware_jsd)."""
 
 from __future__ import annotations
 

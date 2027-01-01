@@ -1,8 +1,4 @@
-"""
-Dataset wrappers for OLIVES and GAMMA backed by patient-safe split manifests.
-
-These classes adapt cleanly to the exact column/modality schema revealed by run_eda.py.
-"""
+"""Manifest-backed dataset wrapper for OLIVES and GAMMA."""
 
 from __future__ import annotations
 
@@ -31,11 +27,7 @@ def _pil_to_tensor(img: Image.Image, size: Tuple[int, int], mode: str = "RGB") -
 
 
 class ManifestOphthalmicDataset(Dataset):
-    """
-    Generic manifest-driven paired Fundus + OCT dataset supporting:
-      - OLIVES (biomarkers dense target vector of length 16)
-      - GAMMA  (segmentation mask target [H, W] with classes 0=bg, 1=disc, 2=cup)
-    """
+    """Paired Fundus + OCT dataset supporting 16-biomarker vectors or segmentation masks."""
 
     def __init__(
         self,

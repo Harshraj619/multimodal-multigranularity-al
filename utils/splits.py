@@ -36,10 +36,7 @@ def make_patient_safe_splits(
     stratify_col: Optional[str] = None,
     seed: int = 42,
 ) -> Tuple[pd.DataFrame, Dict[str, Any]]:
-    """
-    Create strict patient-level stratified Train/Val/Test (~70/15/15) splits
-    using two-stage StratifiedGroupKFold.
-    """
+    """Two-stage StratifiedGroupKFold 70/15/15 split keeping each patient in one fold."""
     work = df.copy().reset_index(drop=True)
     groups = work[group_col].fillna("__MISSING_GROUP__").astype(str)
     missing_mask = groups == "__MISSING_GROUP__"

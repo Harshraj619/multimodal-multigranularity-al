@@ -107,10 +107,7 @@ def compute_multiclass_dice(
 
 
 def compute_aubc(budgets: Sequence[float], scores: Sequence[float], normalize: bool = True) -> float:
-    """
-    Area Under the Budget Curve (AUBC) via trapezoidal rule.
-    If normalize=True, divides by total budget span so values lie on the metric scale [0, 1].
-    """
+    """Normalized trapezoidal AUBC (divided by budget span when normalize=True)."""
     b = np.asarray(budgets, dtype=np.float64)
     s = np.asarray(scores, dtype=np.float64)
     if len(b) < 2:

@@ -1,16 +1,4 @@
-"""
-Cost-Aware Multi-Granularity Active Learning Loop.
-
-Protocol:
-  - Start with a 5% fully labeled seed set (both global & dense labels available).
-  - Hide the remaining 95% training labels in the unlabeled pool.
-  - Iteratively query batches within a fixed annotation budget using:
-      * random_cheap
-      * random_exp
-      * single_tier_uncertainty
-      * cost_aware_jsd (proposed)
-  - Track Macro-F1, AUROC, ECE, tier mix (cheap vs expensive), and AUBC.
-"""
+"""Active learning trainer loop for multi-granularity supervision selection."""
 
 from __future__ import annotations
 

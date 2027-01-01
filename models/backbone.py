@@ -1,17 +1,4 @@
-"""
-Dual-Branch Multi-Modal Ophthalmic Network for Cost-Aware Multi-Granularity AL.
-
-Architecture:
-  - Fundus encoder -> spatial feature map (for GAMMA segmentation) + embedding z_F
-  - OCT encoder    -> supports 2D B-scans [B, C, H, W] and 3D slice stacks [B, S, C, H, W]
-                      -> embedding z_O (via attention pooling over slices when 3D)
-  - Fused Global Head: overall diagnosis/severity logits with MC-Dropout
-  - Dense Auxiliary Head:
-      * mode="biomarkers"   -> 16 binary OCT biomarker logits (OLIVES)
-      * mode="segmentation" -> Optic Disc/Cup segmentation decoder on Fundus features,
-                               FiLM-modulated by z_O (GAMMA)
-  - Unimodal Auxiliary Heads on z_F and z_O to measure cross-modal disagreement (JSD).
-"""
+"""Dual-branch ophthalmic network with fused global, dense auxiliary, and unimodal heads."""
 
 from __future__ import annotations
 
@@ -138,10 +125,7 @@ class _UNetSkipBlock(nn.Module):
 
 
 class _SegmentationDecoder(nn.Module):
-    """
-    Lightweight FiLM-conditioned UNet decoder with multi-scale skip connections
-    for Optic Disc/Cup masks (prevents tiny Optic Cup collapse).
-    """
+    """FiLM-conditioned U-Net decoder with skip connections for Optic Disc/Cup masks."""
 
     def __init__(self, skip_channels: list, cond_dim: int, num_seg_classes: int = 3):
         super().__init__()
@@ -173,12 +157,7 @@ class _SegmentationDecoder(nn.Module):
 
 
 class DualBranchOphthalmicNet(nn.Module):
-    """
-    Dual-branch Fundus + OCT architecture with:
-      - Fused global diagnosis head (with MC-Dropout)
-      - Dense auxiliary head (16 binary biomarkers OR Disc/Cup segmentation)
-      - Unimodal auxiliary heads on z_F and z_O for cross-modal disagreement
-    """
+    """Dual-branch Fundus + OCT model with global, dense, and unimodal heads."""
 
     def __init__(
         self,
@@ -204,11 +183,9 @@ class DualBranchOphthalmicNet(nn.Module):
         self.num_seg_classes = num_seg_classes
         self.embed_dim = embed_dim
 
-        # Encoders
         self.fundus_encoder = _ConvEncoder2D(fundus_backbone, pretrained=pretrained, in_chans=fundus_in_chans)
         self.oct_encoder = _ConvEncoder2D(oct_backbone, pretrained=pretrained, in_chans=oct_in_chans)
 
-        # Projection to shared cross-modal embedding space (z_F, z_O)
         self.fundus_proj = nn.Sequential(
             nn.Linear(self.fundus_encoder.out_channels, embed_dim),
             nn.LayerNorm(embed_dim),
@@ -221,7 +198,7 @@ class DualBranchOphthalmicNet(nn.Module):
         )
         self.slice_pool = _SliceAttentionPool(self.oct_encoder.out_channels)
 
-        # Fusion trunk with explicit MC-Dropout layers
+        # Keep dropout inside MLP heads only so ResNet encoder features can be cached for MC-Dropout
         self.fusion = nn.Sequential(
             nn.Linear(embed_dim * 2, embed_dim),
             nn.LayerNorm(embed_dim),
@@ -233,10 +210,8 @@ class DualBranchOphthalmicNet(nn.Module):
             nn.Dropout(p=dropout),
         )
 
-        # 1. Fused Global Head
         self.global_head = nn.Linear(embed_dim, num_classes)
 
-        # 2. Dense Auxiliary Head
         if dense_mode == "biomarkers":
             self.dense_head = nn.Sequential(
                 nn.Dropout(p=dropout),
@@ -251,7 +226,7 @@ class DualBranchOphthalmicNet(nn.Module):
                 num_seg_classes=num_seg_classes,
             )
 
-        # 3. Lightweight Unimodal Auxiliary Heads (on z_F and z_O)
+        # Unimodal auxiliary heads for cross-modal JSD
         self.fundus_aux_head = nn.Sequential(
             nn.Dropout(p=dropout),
             nn.Linear(embed_dim, num_classes),

@@ -1,21 +1,4 @@
-"""
-Cost-Aware Multi-Granularity Acquisition Functions.
-
-Core Proposed Acquisition:
-  - Epistemic uncertainty U_global via MC-Dropout mutual information (BALD):
-      U_global(x) = H[E_t[p_t(y|x)]] - E_t[H[p_t(y|x)]]
-  - Cross-modal disagreement D_modal via Jensen-Shannon Divergence:
-      D_modal(x) = JSD(p(y|z_F) || p(y|z_O))
-  - Cost-adjusted utility scores:
-      Score_exp(x)   = (U_global(x) + alpha * D_modal(x)) / C_exp
-      Score_cheap(x) = U_global(x) / C_cheap
-
-Baselines:
-  - random_cheap:             random unlabeled samples, always cheap tier
-  - random_exp:               random unlabeled samples, always expensive tier
-  - single_tier_uncertainty:  highest U_global, always single tier (default: cheap or exp)
-  - cost_aware_jsd:           proposed dynamic selection of (sample, granularity)
-"""
+"""Cost-aware multi-granularity acquisition functions (BALD + cross-modal JSD)."""
 
 from __future__ import annotations
 
@@ -46,13 +29,7 @@ def compute_epistemic_uncertainty(
     mode: str = "bald",
     eps: float = 1e-8,
 ) -> torch.Tensor:
-    """
-    Args:
-        global_probs_mc: Tensor of shape [T, B, C] from T MC-Dropout passes.
-        mode: 'bald' (mutual information) or 'entropy' (total predictive entropy).
-    Returns:
-        Tensor of shape [B] containing U_global.
-    """
+    """Epistemic uncertainty (BALD) or total predictive entropy from [T, B, C] MC passes."""
     mean_probs = global_probs_mc.mean(dim=0)  # [B, C]
     predictive_ent = _entropy(mean_probs, eps=eps)
     if mode == "entropy":
@@ -66,11 +43,7 @@ def compute_modal_jsd(
     p_oct: torch.Tensor,
     eps: float = 1e-8,
 ) -> torch.Tensor:
-    """
-    Symmetric Jensen-Shannon Divergence between unimodal predictions:
-      JSD(p_F || p_O) = 0.5 * KL(p_F || M) + 0.5 * KL(p_O || M),  M = 0.5 * (p_F + p_O)
-    Bounded in [0, ln(2)] when using natural log.
-    """
+    """Symmetric JSD between unimodal distributions, bounded in [0, ln(2)]."""
     pf = p_fundus.clamp(min=eps, max=1.0)
     po = p_oct.clamp(min=eps, max=1.0)
     m = 0.5 * (pf + po)
@@ -102,11 +75,7 @@ def select_batch(
     single_tier_kind: str = "expensive",
     rng: np.random.RandomState | None = None,
 ) -> List[QueryDecision]:
-    """
-    Select a set of (sample_idx, tier) queries without exceeding `round_budget`.
-    Each unlabeled sample can be selected at most once per round.
-    Both U_global and D_modal are min-max normalized to [0, 1] across the current pool.
-    """
+    """Select (sample_idx, tier) queries within round_budget using pool-normalized scores."""
     rng = rng or np.random.RandomState(42)
     n = len(pool_indices)
     if n == 0 or round_budget <= 0:

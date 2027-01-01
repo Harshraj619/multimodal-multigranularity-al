@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""
-Dual-Branch Upper-Bound Baseline Trainer (100% of global + dense labels).
-
-Logs ceiling Macro-F1, AUROC, ECE (and segmentation Dice for GAMMA) to
-outputs/upper_bound_<dataset>.json and saves best checkpoint to outputs/.
-"""
+"""Full-supervision reference baseline trainer (100% of global + dense labels)."""
 
 from __future__ import annotations
 

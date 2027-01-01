@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""
-Merge completed 3-seed alpha ablation JSONs (alpha in {1.0, 2.0, 3.0}) with
-existing alpha=5.0 and baseline results (random_cheap, random_exp, single_tier_uncertainty),
-print full mean +/- std tables, and generate publication-ready alpha-sensitivity plots:
-  - outputs/alpha_sensitivity_gamma.png
-  - outputs/alpha_sensitivity_olives.png
-"""
+"""Merge 3-seed alpha ablation JSONs with alpha=5.0 baselines and save sensitivity plots."""
 
 from __future__ import annotations
 
@@ -57,7 +51,7 @@ def load_merged(ablation_path: Path, sweep_path: Path) -> Tuple[Dict[str, Dict],
 
 
 def print_table(title: str, merged_agg: Dict[str, Dict], is_gamma: bool) -> None:
-    print(f"\n{'=' * 110}\n{title}\n{'=' * 110}")
+    print(f"\n{title}")
     for name, a in merged_agg.items():
         if is_gamma:
             extra = f"Disc={fmt(a, 'final_disc_dice')} | Cup={fmt(a, 'final_cup_dice')}"

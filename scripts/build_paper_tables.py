@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate publication-ready LaTeX tables (paper/tables.tex) directly from outputs/alpha_sensitivity_summary.json."""
+"""Generate paper/tables.tex from outputs/alpha_sensitivity_summary.json."""
 
 from __future__ import annotations
 
